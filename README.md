@@ -2,7 +2,7 @@
 
 A 9-day product breakdown, one Rockstar product a day from 11 to 19 November 2026, ending on GTA VI's launch day. Each page reads one product the way a product manager would. Independent portfolio project by Sameer Mittimani. Not an official Rockstar Games site.
 
-Live at https://cercit.github.io/GTAVI/
+Live at https://samsm.vercel.app/GTAVI/
 
 Plain HTML, CSS and JavaScript on GitHub Pages. No build step, no backend.
 
