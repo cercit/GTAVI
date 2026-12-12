@@ -342,5 +342,7 @@
   }
 
   countdown(); rail(); picker(); navSpy(); sheet(); reveal();
-  Promise.all(liveDays().map(loadMeta)).then(() => { enrichPicker(); eco(); concepts(); pull(); });
+  // Read the nine pages once the opening has painted, so the fetches do not compete with it.
+  const later = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 200);
+  later(() => Promise.all(liveDays().map(loadMeta)).then(() => { enrichPicker(); eco(); concepts(); pull(); }));
 })();
