@@ -710,7 +710,7 @@ body.theme-launcher {
 
 /* Body: sidebar that follows you + content */
 .l-layout { display: grid; grid-template-columns: 210px 1fr; gap: 48px; }
-.l-side { position: sticky; top: 76px; align-self: start; padding-top: 96px; display: flex; flex-direction: column; gap: 2px; }
+.l-side { position: sticky; transition: top .28s; top: calc(var(--bar-h, 0px) + 8px); align-self: start; padding-top: 96px; display: flex; flex-direction: column; gap: 2px; }
 .l-side a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 8px 12px; border-radius: 8px; border-left: 2px solid transparent; }
 .l-side a:hover { color: var(--text); background: var(--panel); }
 .l-side a.on { color: var(--text); background: var(--panel); border-left-color: #fcaf17; }
