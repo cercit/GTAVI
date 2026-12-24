@@ -63,8 +63,8 @@
 .calc [type=range] { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .478) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: none; cursor: pointer; }
 .calc [type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
 .calc [type=range]::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
-.calc [type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
-.calc [type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.calc [type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
+.calc [type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
 .calc [type=range]:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .calc [type=range]:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .calc [type=range]:focus-visible { outline-offset: 0; border-radius: 24px; }
@@ -88,7 +88,7 @@
 .door .s-btn { flex: none; }
 
 /* The cancel screen */
-.dlg { scroll-padding-block: 32px; width: min(720px, calc(100vw - 36px)); max-height: calc(100dvh - 36px); padding: 0; overflow: auto; border: 0; border-radius: var(--s-r-xl); background: var(--s-bg); color: var(--s-ink); box-shadow: 0 30px 80px rgb(0 0 0 / .4); }
+.dlg { scroll-padding-block: 32px; width: min(720px, calc(100vw - 36px)); max-height: calc(100dvh - 36px); padding: 0; overflow: auto; border: 0; border-radius: var(--s-r-xl); background: var(--s-tile, var(--s-bg)); color: var(--s-ink); box-shadow: 0 30px 80px rgb(0 0 0 / .4); }
 .dlg::backdrop { background: rgb(20 18 18 / .5); }
 .dlg .dl-in { padding: 42px 44px 44px; }
 .dlg h3 { font-size: 32px; letter-spacing: -.045em; }

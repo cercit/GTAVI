@@ -130,7 +130,7 @@
 .all-nine a:hover { color: var(--s-accent-ink); }
 .all-nine a:active { box-shadow: var(--s-in-2); }
 .all-nine a:focus-visible { border-radius: 999px; }
-.all-nine a.here { background: var(--s-act); box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); font-weight: 700; }
+.all-nine a.here { background: var(--s-act); box-shadow: var(--s-cast-2, var(--s-up-2)), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); font-weight: 700; }
 .all-nine a.here, .all-nine a.here small { color: var(--s-act-ink); }
 .all-nine a.here:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
 

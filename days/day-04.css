@@ -30,7 +30,7 @@
 
 /* Notices: one at a time, on the lower left of the picture */
 .toasts { grid-area: 2 / 1; place-self: end start; position: relative; z-index: 1; width: min(400px, calc(100% - 48px)); height: 80px; margin: 0 24px 24px; }
-.toast { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 14px; border-radius: 28px; background: var(--s-bg); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 16px; font-weight: 600; line-height: 1.35; opacity: 0; transform: translateY(14px); transition: opacity .2s ease, transform 0s .2s; }
+.toast { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 14px; border-radius: 28px; background: var(--s-tile, var(--s-bg)); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 16px; font-weight: 600; line-height: 1.35; opacity: 0; transform: translateY(14px); transition: opacity .2s ease, transform 0s .2s; }
 .toast.show { opacity: 1; transform: none; transition: opacity .4s ease .2s, transform .45s var(--s-ease) .2s; }
 .toast small { display: block; font-size: 14px; font-weight: 400; color: var(--s-label); }
 .toast i, .person .av, .feed .ic { display: grid; place-items: center; flex: none; border-radius: 50%; font-style: normal; font-weight: 700; line-height: 1; }
@@ -71,7 +71,7 @@
 .feed { position: relative; display: grid; gap: 28px; margin: 0; padding: 38px 44px; list-style: none; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); }
 .feed::before { content: ""; position: absolute; top: 48px; bottom: 48px; left: 62px; width: 12px; border-radius: 12px; box-shadow: var(--s-in-1); }
 .feed li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; align-items: center; }
-.feed .ic { width: 48px; height: 48px; background: var(--s-face); box-shadow: var(--s-up-1); font-size: 15px; color: var(--s-ink-2); }
+.feed .ic { width: 48px; height: 48px; background: var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); font-size: 15px; color: var(--s-ink-2); }
 .feed .when { display: block; font-size: 15px; line-height: 1.5; color: var(--s-label); }
 .feed .what { display: block; font-size: 17px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }
 .feed li.big .ic, .feed li.big .when { color: var(--s-accent-ink); }

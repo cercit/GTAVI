@@ -301,7 +301,7 @@ a:focus-visible, button:focus-visible { outline: var(--s-focus); outline-offset:
   .item .s, .item.on .s { grid-column: 2; margin-top: 10px; color: var(--s-accent-ink); }
   .band { grid-template-columns: 1fr; min-height: 0; }
   .band-name { position: relative; z-index: 2; justify-self: start; padding: 24px 28px 0; }
-  .band-name b, .band-name span { display: inline; margin: 0; background: var(--s-bg); box-shadow: 0 0 0 5px var(--s-bg); }   /* a line passing here goes behind the words */
+  .band-name b, .band-name span { display: inline; margin: 0; background: var(--s-pit, var(--s-bg)); box-shadow: 0 0 0 5px var(--s-pit, var(--s-bg)); }   /* a line passing here goes behind the words */
   .band-name b { margin-right: 8px; }
   .band-nodes { padding: 28px 20px 40px; }
   .play > button { grid-template-columns: 30px minmax(0, 1fr) 46px; gap: 4px 12px; padding: 18px 16px 18px 24px; }
@@ -345,7 +345,7 @@ a:focus-visible, button:focus-visible { outline: var(--s-focus); outline-offset:
   .menu { grid-template-columns: 1fr; gap: 24px; }
   .chips { gap: 12px; }
   .chip { min-height: 38px; padding: 0 14px; }
-  .band-name { margin: 20px 20px 0; padding: 0; background: var(--s-bg); box-shadow: 0 0 0 5px var(--s-bg); }
+  .band-name { margin: 20px 20px 0; padding: 0; background: var(--s-pit, var(--s-bg)); box-shadow: 0 0 0 5px var(--s-pit, var(--s-bg)); }
   .band-name b, .band-name span { display: block; margin: 0; background: none; box-shadow: none; }
   .band-nodes { flex-wrap: nowrap; gap: 10px; padding: 26px 14px 34px; }
   .node { grid-template-columns: 1fr; justify-items: center; gap: 6px; max-width: 33%; padding: 10px 12px 12px; border-radius: 22px; font-size: 15px; text-align: center; }
