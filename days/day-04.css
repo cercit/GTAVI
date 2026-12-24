@@ -1,0 +1,134 @@
+/* Day 4, the Rockstar Games account. Its detail: a membership card that turns over from the old name to the new one,
+   and a network that grows game by game round one ID (both moved by account.js). */
+
+/* Opening: words on the left, the card on the right, the artwork below with the notices lying on it */
+.theme-account .hero { background-position: 50% 0; }
+.theme-account .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 40px 64px; align-items: center; }
+.theme-account .hero .display { font-size: clamp(48px, 6.1vw, 88px); }
+.was { display: block; margin-top: 16px; font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -.035em; color: var(--s-ink-2); }
+.was s { text-decoration-thickness: 3px; text-decoration-color: var(--s-accent); }
+
+/* The card. Both faces share one grid cell, so the card is as tall as its words need */
+.idcard { --gx: 50%; --gy: 30%; perspective: 1300px; }
+.id-inner { display: grid; transform-style: preserve-3d; transition: transform .8s var(--s-ease); }
+.id-face { position: relative; isolation: isolate; grid-area: 1 / 1; display: grid; grid-template-columns: 124px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 16px 24px; padding: 24px 26px 24px 24px; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.id-new { transform: rotateY(180deg); }
+.id-face .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-size: 19px; font-weight: 700; letter-spacing: -.03em; }
+.id-face .photo { grid-row: 2 / 4; border-radius: 20px; background: 12% 9% / auto 178% no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 4px 4px 9px var(--s-window-lo), inset -3px -3px 7px var(--s-window-hi); }
+.id-face dl { display: grid; gap: 10px; margin: 0; }
+.id-face dt, .id-face .foot { font-size: 14px; line-height: 1.4; color: var(--s-label); }
+.id-face dd { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+.id-face .foot { grid-column: 2; padding-top: 14px; background: var(--s-groove) top / 100% 2px no-repeat; }
+/* The chip of the old card is pressed into it; the word on the new one lies flat, with a dot */
+.id-face .chip { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 10px; box-shadow: var(--s-in-1); }
+.id-face .chip::before { content: ""; width: 24px; height: 18px; background: var(--s-label); -webkit-mask: var(--chip) center / contain no-repeat; mask: var(--chip) center / contain no-repeat; --chip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='1' y='1' width='22' height='16' rx='3.5'/%3E%3Crect x='8.5' y='5.5' width='7' height='7' rx='1.5'/%3E%3Cpath d='M1 9h7.5M15.5 9H23M12 1v4.5M12 12.5V17'/%3E%3C/svg%3E"); }
+.id-face .badge { letter-spacing: 0; }
+/* The light that follows the mouse, under the words */
+.id-face::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--gx) var(--gy), var(--s-hi), transparent 46%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.idcard:hover .id-face::after { opacity: .55; }
+.era { display: flex; width: max-content; margin: 28px auto 0; }
+
+/* Notices: one at a time, on the lower left of the picture */
+.toasts { grid-area: 2 / 1; place-self: end start; position: relative; z-index: 1; width: min(400px, calc(100% - 48px)); height: 80px; margin: 0 24px 24px; }
+.toast { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 14px; border-radius: 28px; background: var(--s-bg); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 16px; font-weight: 600; line-height: 1.35; opacity: 0; transform: translateY(14px); transition: opacity .2s ease, transform 0s .2s; }
+.toast.show { opacity: 1; transform: none; transition: opacity .4s ease .2s, transform .45s var(--s-ease) .2s; }
+.toast small { display: block; font-size: 14px; font-weight: 400; color: var(--s-label); }
+.toast i, .person .av, .feed .ic { display: grid; place-items: center; flex: none; border-radius: 50%; font-style: normal; font-weight: 700; line-height: 1; }
+.toast i { width: 50px; height: 50px; box-shadow: var(--s-in-1); font-size: 17px; color: var(--s-accent-ink); }
+
+/* Four kinds of players: a letter disc and flat words */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 12px; }
+.person { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
+.person .av { width: 56px; height: 56px; box-shadow: var(--s-up-2); font-size: 19px; color: var(--s-accent-ink); }
+.person h3 { font-size: 20px; }
+.person p { margin-top: 6px; font-size: 17px; line-height: 1.55; }
+
+/* One account, and what it feeds: a raised card, an arrow, a pressed list */
+.flow { display: grid; grid-template-columns: 236px 48px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 8px; }
+.flow .src { padding: 40px 20px 42px; border-radius: var(--s-r-l); box-shadow: var(--s-up-3); text-align: center; }
+.flow .src b { display: block; font-size: 25px; line-height: 1.2; letter-spacing: -.035em; }
+.flow .src span { display: block; margin-top: 6px; font-size: 16px; color: var(--s-accent-ink); }
+.flow .arrow { justify-self: center; font-size: 28px; line-height: 1; color: var(--s-accent-ink); }
+.flow ul { margin: 0; padding: 10px 30px; list-style: none; border-radius: 30px; box-shadow: var(--s-in-2); }
+.flow li { padding: 17px 0 18px; font-size: 17px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }
+.flow li + li { background: var(--s-groove) top / 100% 2px no-repeat; }
+.flow li b { font-weight: 600; color: var(--s-ink); }
+
+.theme-account .chapter.wide > .col { max-width: 790px; }
+/* The network: the map lies in a pressed field, a year stays pressed once its game is added */
+.netbox { padding: 18px 18px 26px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.netbox canvas { display: block; width: 100%; height: 470px; border-radius: 28px; box-shadow: var(--s-in-2); }
+.netbar { display: flex; gap: 16px; margin: 26px 10px 0; }
+.netbar button { flex: 1 1 auto; min-height: 46px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--s-bg); box-shadow: var(--s-up-2), var(--s-edge); font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; color: var(--s-ink); cursor: pointer; transition: box-shadow .25s var(--s-ease), color .2s ease; }
+.netbar button:hover, .netbar button[aria-pressed=true] { color: var(--s-accent-ink); }
+.netbar button:active, .netbar button[aria-pressed=true] { box-shadow: var(--s-in-2); }
+.netbar button:focus-visible { border-radius: 999px; }
+.netbar .reset { flex: 0 0 auto; margin-left: 8px; padding: 0 14px; box-shadow: none; font-weight: 500; color: var(--s-label); }
+.netinfo { display: flex; justify-content: space-between; gap: 28px; margin: 24px 14px 0; font-size: 17px; line-height: 1.55; color: var(--s-ink-2); }
+.netinfo b { font-weight: 600; white-space: nowrap; color: var(--s-ink); }
+
+/* Activity log: discs on one pressed groove, the two turning points in the accent */
+.feed { position: relative; display: grid; gap: 28px; margin: 0; padding: 38px 44px; list-style: none; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.feed::before { content: ""; position: absolute; top: 48px; bottom: 48px; left: 62px; width: 12px; border-radius: 12px; box-shadow: var(--s-in-1); }
+.feed li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; align-items: center; }
+.feed .ic { width: 48px; height: 48px; background: var(--s-face); box-shadow: var(--s-up-1); font-size: 15px; color: var(--s-ink-2); }
+.feed .when { display: block; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+.feed .what { display: block; font-size: 17px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }
+.feed li.big .ic, .feed li.big .when { color: var(--s-accent-ink); }
+.feed li.big .what { font-weight: 600; color: var(--s-ink); }
+
+/* A long name: a size smaller keeps it on two lines */
+@media (min-width: 901px) { .theme-account .concept h3 { font-size: 29px; } }
+/* Two ways to name things: pressed sheets in the concept card */
+.brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin: 30px 0 10px; }
+.brands > div { display: flex; flex-direction: column; padding: 26px 28px 28px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.brands h4 { font-size: 23px; }
+.brands p { margin: 8px 0 18px; font-size: 17px; line-height: 1.55; }
+.brands .ex { margin-top: auto; font-size: 15px; line-height: 1.5; text-wrap: pretty; color: var(--s-accent-ink); }
+
+@media (max-width: 1200px) {
+  .theme-account .hero .wrap { grid-template-columns: minmax(0, 1fr) 420px; column-gap: 44px; }
+  .id-face { grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
+  .netbar { flex-wrap: wrap; }
+  .netbar [data-game] { flex: 1 1 30%; }
+  .netbar .reset { margin: 0 auto; }
+}
+@media (max-width: 1100px) { .brands { grid-template-columns: 1fr; gap: 22px; } }
+@media (max-width: 960px) {
+  .theme-account .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap > div:last-child { display: flex; align-items: center; gap: 44px; }   /* the switch stands beside the card */
+  .idcard { flex: 0 1 440px; }
+  .era { margin: 0; }
+}
+@media (max-width: 700px) {
+  .theme-account .hero .wrap { row-gap: 30px; }
+  .theme-account .hero .display { font-size: clamp(40px, 12.2vw, 60px); }
+  .was { margin-top: 12px; font-size: 25px; }
+  .hero .wrap > div:last-child { display: block; }
+  .id-face { grid-template-columns: 92px minmax(0, 1fr); gap: 14px 18px; padding: 18px; }
+  .id-face .photo { border-radius: 16px; }
+  .id-face dd { font-size: 16px; }
+  .era { margin: 24px auto 0; }
+  .toasts { width: calc(100% - 28px); height: 76px; margin: 0 14px 14px; }
+  .toast { gap: 12px; padding: 10px 16px 10px 12px; border-radius: 20px; }
+  .toast i { width: 46px; height: 46px; }
+  .people { grid-template-columns: 1fr; gap: 30px; }
+  .person { gap: 18px; }
+  .flow { grid-template-columns: 1fr; gap: 18px; }
+  .flow .src { padding: 28px 20px 30px; }
+  .flow .arrow { transform: rotate(90deg); }
+  .flow ul { padding: 6px 22px; border-radius: 26px; }
+  .netbox { padding: 12px 12px 22px; }
+  .netbox canvas { height: 380px; border-radius: 22px; }
+  .netbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 4px 0; }
+  .netbar button { padding: 0 6px; font-size: 15px; }
+  .netbar .reset { grid-column: 1 / -1; margin: 0 auto; }
+  .netinfo { flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 134px; margin: 10px 10px 0; font-size: 16.5px; }
+  .netinfo b { order: -1; }
+  .feed { gap: 24px; padding: 26px 20px 28px; }
+  .feed::before { top: 40px; bottom: 40px; left: 36px; }
+  .feed li { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .feed .ic { width: 44px; height: 44px; }
+  .brands > div { padding: 22px 22px 24px; border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .id-inner, .id-face::after, .toast, .toast.show { transition: none; } }

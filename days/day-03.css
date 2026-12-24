@@ -1,0 +1,60 @@
+/* Day 3, the RAGE engine. Its detail: the live picture in the opening, a city drawn as wires and lit where the light falls (engine.js).
+   Both canvases are pictures: they stay dark in the light theme, inside their windows. */
+
+/* Opening: the canvas is the window. .hero-engine::after only lays the shade of the edge on it */
+.hero-engine canvas { grid-area: 2 / 1; display: block; width: 100%; height: auto; margin-top: 38px; aspect-ratio: 1240 / 540; border-radius: var(--s-r-xl); background: #06080b; }
+.hero-engine::after { z-index: 1; height: calc(100% - 38px); aspect-ratio: auto; background: none; pointer-events: none; }
+.hero-engine .full { display: block; margin-top: 14px; font-size: 25px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; color: var(--s-ink-2); }
+.hud { grid-area: 2 / 1; place-self: start end; z-index: 2; min-width: 210px; margin: 62px 24px 0 0; padding: 16px 22px 18px; border-radius: 24px; background: var(--s-bg); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 14px; line-height: 1.75; color: var(--s-label); pointer-events: none; }
+.hud b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--s-ink); }
+.hud .tip { color: var(--s-accent-ink); }
+
+/* The card at a glance carries its name, the chapter numbers read as render passes */
+.theme-engine .dossier { position: relative; padding-top: calc(var(--card-y) + 8px); }
+.theme-engine .dossier::before { content: "Engine spec"; position: absolute; top: 28px; left: var(--card-x); font-size: 15px; font-weight: 600; color: var(--s-accent-ink); }
+.theme-engine .chapter-head .num { display: block; height: auto; padding: 8px 17px; line-height: 1.4; }
+.theme-engine .chapter-head .num::before { content: "Pass "; }
+/* The light reaches a heading when you do */
+.sweep { color: var(--s-label); transition: color 1.1s ease .15s; }
+.sweep.lit { color: var(--s-ink); }
+
+/* One frame, pass by pass: the picture in a window, the passes as tabs, the note below */
+.frame-demo { position: relative; margin-top: 12px; padding: 18px 18px 26px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.frame-window { border-radius: 28px; }
+.frame-window canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #06080b; }
+.frame-demo .bar { display: flex; margin: 24px 6px 0; }
+.frame-demo .bar button { flex: 1 1 auto; padding: 0 12px; }
+.frame-demo .note { min-height: 84px; margin: 20px 14px 0; font-size: 17px; line-height: 1.6; }
+
+.theme-engine blockquote { margin: 30px 0 32px; padding: 26px 32px 28px; border-radius: 30px; box-shadow: var(--s-in-2); font-size: 21px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; color: var(--s-ink); }
+.theme-engine blockquote cite { display: block; margin-top: 12px; font-size: 15px; font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--s-label); }
+.theme-engine .ledger .tag { margin: 6px 0 2px; }
+
+/* Build or buy: two pressed sheets in the concept card */
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 30px; }
+.vs > div { padding: 26px 28px 22px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.vs h4 { font-size: 25px; }
+.vs .who { font-size: 15px; color: var(--s-accent-ink); }
+.vs ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.vs li { position: relative; padding: 9px 0 9px 40px; font-size: 16.5px; line-height: 1.45; color: var(--s-ink-2); }
+.vs li::before { position: absolute; left: 0; top: 8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 17px; font-weight: 600; line-height: 1; }
+.vs li.plus::before { content: "+"; background: var(--s-face); box-shadow: var(--s-knob); color: var(--s-accent-ink); }
+.vs li.minus::before { content: "\2212"; box-shadow: var(--s-in-1); color: var(--s-label); }
+
+@media (max-width: 1100px) { .vs { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .hero-engine canvas { margin-top: 26px; aspect-ratio: 4 / 5; }
+  .hero-engine::after { height: calc(100% - 26px); }
+  .hero-engine .full { font-size: 21px; }
+  .hud { min-width: 0; margin: 40px 14px 0 0; padding: 12px 18px 14px; border-radius: 20px; }
+  .theme-engine .dossier { padding-top: 56px; }
+  .theme-engine .dossier::before { top: 26px; }
+  .frame-demo { padding: 12px 12px 20px; }
+  .frame-window { border-radius: 22px; }
+  .frame-demo .bar { margin: 18px 0 0; }
+  .frame-demo .bar button { padding: 0 4px; font-size: clamp(13px, 3.85vw, 16px); letter-spacing: -.02em; }
+  .frame-demo .note { min-height: 136px; margin-inline: 8px; font-size: 16.5px; }
+  .theme-engine blockquote { padding: 22px 22px 24px; border-radius: 26px; font-size: 19px; }
+  .vs > div { padding: 22px 20px 16px; border-radius: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .sweep { color: var(--s-ink); transition: none; } }

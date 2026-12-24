@@ -1,0 +1,198 @@
+/* Day 9, GTA VI. Its detail: a countdown to launch midnight that turns into "Out now", a launch date that moved twice,
+   and a map of the eight products round GTA VI: tap one and the dial turns to it (launch.js sets .done, .focus and .on). */
+
+/* Opening: words on the left, the countdown on the right, the official art below. It is a real <picture> here,
+   with its own crop for phones, so the shared ::after window is not needed */
+.g-hero::after { display: none; }
+.g-hero .art { grid-area: 2 / 1; margin-top: 38px; aspect-ratio: 1240 / 600; border-radius: var(--s-r-xl); }
+.g-hero .art > img { height: 100%; object-fit: cover; object-position: 50% 0; }
+.g-hero .copy { display: grid; grid-template-columns: minmax(0, 1fr) 372px; column-gap: 72px; }
+.g-hero .copy > * { grid-column: 1; }
+.g-chips { margin-top: 22px; }
+.g-chips .fact { display: block; position: relative; padding-left: 15px; }
+.g-chips .fact::before { position: absolute; left: 0; top: .5em; }
+.g-chips b { font-weight: 700; color: var(--s-ink); }
+
+.g-hero .copy > .countdown { grid-column: 2; grid-row: 1 / span 4; align-self: end; padding: 24px 30px 26px; border-radius: 34px; box-shadow: var(--s-in-2); }
+.cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+.countdown.done .cd-row { display: none; }
+.cd-row b { display: block; font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.cd-row small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--s-label); }
+.cd-out { margin: 8px 0 0; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
+
+/* At a glance: the shared six facts, with the name of the game on top as on a box */
+.gcase { margin-top: 52px; padding: calc(var(--card-y) - 8px) var(--card-x) calc(var(--card-y) - 24px); border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-4); }
+.gc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-bottom: 8px; }
+.gc-title { font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.04em; }
+.gcase .dossier { margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+
+/* The date that moved: two old dates pressed away, the real one standing up */
+.dates { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: center; margin: 4px 0 40px; }
+.dt { padding: 20px 26px 22px; border-radius: 28px; }
+.dt small { display: block; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+.dt b { display: block; margin-top: 2px; font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.045em; white-space: nowrap; }
+.dt.gone { box-shadow: var(--s-in-2); }
+.dt.gone b { color: var(--s-label); text-decoration: line-through; text-decoration-color: var(--s-accent); text-decoration-thickness: 2px; }
+.dt.now { box-shadow: var(--s-up-3); }
+.dt.now small { color: var(--s-accent-ink); }
+.dates .arrow { font-size: 22px; line-height: 1; color: var(--s-label); }
+
+/* Who it's for: four flat notes. The problem: two pressed sheets, side by side */
+.gcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 52px; margin-top: 8px; }
+.gcard h3, .gx h4 { font-size: 20px; }
+.gcard p { margin-top: 6px; font-size: 17px; line-height: 1.55; }
+.gduo, .gcomplaints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.gduo > div, .gx { padding: 26px 30px 30px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.gduo .label { display: block; color: var(--s-accent-ink); }
+.gx .fact { --dot: var(--s-bad); }
+.gduo p { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+.gduo .label + p { margin-top: 6px; }
+.gx h4 { margin: 4px 0 8px; }
+.gx p { font-size: 16.5px; line-height: 1.55; }
+
+/* The postcard: the whole card fits the 3:2 window, the line stands beside it */
+.g-band { background-position: 50% 50%; }
+.g-band::before { aspect-ratio: 3 / 2; }
+.g-band .script { margin: 0 0 12px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--s-accent-ink); }
+.g-band .quote { font-size: 30px; }
+.g-band .who { display: block; margin-top: 20px; font-size: 16px; line-height: 1.5; text-wrap: pretty; color: var(--s-label); }
+
+.theme-launch .chapter.wide > .col { max-width: 790px; }
+
+/* The playbook: numbered discs on a pressed track, two rows of three */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 40px; margin: 40px 0 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; position: relative; padding-right: 12px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 50%; box-shadow: var(--s-up-2); font-size: 18px; font-weight: 700; line-height: 1; color: var(--s-accent-ink); }
+.steps li::after { content: ""; position: absolute; top: 20px; left: 70px; right: -22px; height: 12px; border-radius: 12px; box-shadow: var(--s-in-1); }
+.steps li:nth-child(3n)::after { right: 0; }
+.steps li:last-child::after { display: none; }
+.steps b { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.025em; }
+.steps span { display: block; margin-top: 6px; font-size: 17px; line-height: 1.55; text-wrap: pretty; color: var(--s-ink-2); }
+.steps + .bcg-note { margin-top: 36px; }
+
+/* The map: eight tiles round a dial, and what each one means for GTA VI */
+.eight { display: grid; grid-template-columns: 486px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 40px; }
+.e-grid { position: sticky; top: calc(var(--bar-h, 0px) + 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; transition: top .28s ease; }
+.e-node, .e-core { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; aspect-ratio: 1; padding: 6px; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; text-align: center; }
+.e-node small, .e-core small { font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--s-label); }
+.e-node { border: 0; border-radius: 30px; background: var(--s-bg); box-shadow: var(--s-up-2); color: var(--s-ink); cursor: pointer; transition: box-shadow .25s var(--s-ease), color .2s ease; }
+.e-node:hover, .e-node.on, .e-node.on small { color: var(--s-accent-ink); }
+.e-node:active, .e-node.on { box-shadow: var(--s-in-2); }
+.e-node:focus-visible { border-radius: 30px; }
+/* The dial: groove, raised disc (::before) and an arc (::after) that turns to the chosen tile */
+.e-core { position: relative; isolation: isolate; border-radius: 50%; box-shadow: var(--s-in-3); font-size: 19px; gap: 0; }
+.e-core::before { content: ""; position: absolute; z-index: -1; inset: 16%; border-radius: 50%; background: var(--s-bg); box-shadow: var(--s-up-2); }
+.e-core::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23ff5a36' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M34.6 9.9a43 43 0 0 1 30.8 0'/%3E%3C/svg%3E") center / 100% no-repeat; transform: rotate(var(--turn, 0deg)); transition: transform .6s var(--s-ease); }
+.e-grid:has([data-n="1"].on) { --turn: -45deg; }
+.e-grid:has([data-n="3"].on) { --turn: 45deg; }
+.e-grid:has([data-n="4"].on) { --turn: -90deg; }
+.e-grid:has([data-n="5"].on) { --turn: 90deg; }
+.e-grid:has([data-n="6"].on) { --turn: -135deg; }
+.e-grid:has([data-n="7"].on) { --turn: 180deg; }
+.e-grid:has([data-n="8"].on) { --turn: 135deg; }
+
+.e-list { display: grid; gap: 6px; margin: -16px 0 0; padding: 0; list-style: none; }
+.e-list li { position: relative; scroll-margin-block: 110px; padding: 15px 28px 18px; }
+.e-list li::before { content: ""; position: absolute; inset: 0; border-radius: 26px; box-shadow: var(--s-in-2); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.e-list li.on::before { opacity: 1; }
+.e-list a { font-size: 19px; font-weight: 700; line-height: 1.4; letter-spacing: -.03em; text-decoration: none; color: var(--s-ink); transition: color .2s ease; }
+.e-list a:hover, .e-list li.on a { color: var(--s-accent-ink); }
+.e-list p { margin-top: 3px; font-size: 16.5px; line-height: 1.55; }
+.e-list .b { margin-right: 5px; font-style: normal; font-weight: 600; white-space: nowrap; color: var(--s-ink); }
+.e-list .b:not(:first-child) { margin-left: 5px; }
+.e-list .b::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; vertical-align: 2px; background: var(--s-ok); }
+.e-list .b.view::before { background: var(--s-accent); }
+.e-list .b.open::before { background: none; box-shadow: inset 0 0 0 2px var(--s-label); }
+.e-list.focus li:not(.on) :is(a:not(:hover), p, .b) { color: var(--s-label); }
+
+/* The concept's name: break after the word, not at its hyphens */
+.theme-launch .concept h3 { text-wrap: wrap; }
+
+/* The numbers: two forecasts, and what nobody has said */
+.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 26px; }
+.guide div { padding: 24px 28px 26px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.guide b { display: block; font-size: 29px; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; }
+.guide span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }
+.unknown { margin: 0; padding: 0; list-style: none; }
+.unknown li { display: flex; justify-content: space-between; gap: 4px 24px; padding: 15px 0 16px; line-height: 1.5; color: var(--s-ink-2); }
+.unknown li + li { background: var(--s-groove) top / 100% 2px no-repeat; }
+.unknown b { font-weight: 600; white-space: nowrap; color: var(--s-ink); }
+
+/* The end of the series, in place of "up next": all nine products, the way back to the start is the main button */
+.series-end { width: var(--page); margin: var(--part) auto 0; padding: var(--card-y) var(--card-x) calc(var(--card-y) + 4px); border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-4); }
+.series-end .wrap { display: grid; grid-template-columns: calc(var(--head-col) - var(--card-x)) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--col-gap); width: auto; }
+.series-end .display { margin-top: 8px; font-size: 34px; line-height: 1.1; }
+.series-end p, .all-nine { grid-column: 2; }
+.series-end p { grid-row: 1 / span 2; margin: 0; text-wrap: pretty; color: var(--s-ink-2); }
+.all-nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.all-nine a { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 24px; border-radius: 999px; background: var(--s-bg); box-shadow: var(--s-up-2); font-size: 17px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; text-decoration: none; color: var(--s-ink); transition: box-shadow .22s var(--s-ease), color .2s ease; }
+.all-nine a small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--s-label); }
+.all-nine a:hover { color: var(--s-accent-ink); }
+.all-nine a:active { box-shadow: var(--s-in-2); }
+.all-nine a:focus-visible { border-radius: 999px; }
+.all-nine a.here { background: var(--s-act); box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); font-weight: 700; }
+.all-nine a.here, .all-nine a.here small { color: var(--s-act-ink); }
+.all-nine a.here:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
+
+@media (max-width: 1200px) {
+  .g-hero .copy { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 48px; }
+  .dates { gap: 12px; }
+  .dt { padding-inline: 20px; }
+  .dt b { font-size: 24px; }
+  .eight { grid-template-columns: 400px minmax(0, 1fr); gap: 36px; }
+  .e-grid { gap: 20px; }
+  .e-node, .e-core { font-size: 16px; }
+  .all-nine a { padding: 0 18px; }
+}
+@media (max-width: 1000px) {
+  .g-hero .copy { grid-template-columns: minmax(0, 1fr); }
+  .g-hero .copy > .countdown { grid-column: 1; grid-row: auto; justify-self: start; min-width: 372px; margin-top: 28px; }
+  .eight { grid-template-columns: 1fr; }
+  .e-grid { position: static; max-width: 486px; }
+  .e-node, .e-core { font-size: 18px; }
+  .e-list { margin: 0 -28px; }
+  .series-end .wrap { display: block; }
+  .series-end p { margin-top: 16px; }
+}
+@media (max-width: 800px) {
+  .steps { grid-template-columns: 1fr; gap: 30px; margin-top: 30px; }
+  .steps li { min-height: 52px; padding: 0 0 0 72px; }
+  .steps li::before { position: absolute; top: 0; left: 0; }
+  .steps li::after, .steps li:nth-child(3n)::after { top: 64px; bottom: -18px; left: 20px; right: auto; width: 12px; height: auto; }
+}
+@media (max-width: 720px) { .g-hero .art { aspect-ratio: 4 / 5; } }
+@media (max-width: 700px) {
+  .g-hero .art { margin-top: 28px; }
+  .g-chips { margin-top: 18px; }
+  .g-hero .copy > .countdown { justify-self: stretch; min-width: 0; padding: 20px 24px 22px; border-radius: 28px; }
+  .cd-row b { font-size: 36px; }
+  .cd-out { font-size: 23px; }
+  .gcase { margin-top: 34px; }
+  .gc-title { font-size: 24px; }
+  .dates { grid-template-columns: 1fr; gap: 10px; margin-bottom: 32px; }
+  .dates .arrow { justify-self: center; transform: rotate(90deg); }
+  .dt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px; padding: 15px 22px 17px; border-radius: 24px; }
+  .dt b { margin: 0; }
+  .gcards, .gduo, .gcomplaints, .guide { grid-template-columns: 1fr; }
+  .gcards { gap: 28px; }
+  .gduo, .gcomplaints, .guide { gap: 20px; }
+  .guide { margin-top: 20px; }
+  .gduo > div, .gx { padding: 22px 24px 25px; border-radius: 26px; }
+  .guide div { padding: 20px 26px 22px; }
+  .g-band .quote { font-size: 26px; }
+  .eight { gap: 30px; margin-top: 30px; }
+  .e-grid { gap: 16px; }
+  .e-node { border-radius: 24px; }
+  .e-node, .e-core { font-size: 16px; }
+  .e-list { margin: 0 -18px; }
+  .e-list li { padding-inline: 18px; }
+  .e-list li::before { inset: 0 5px; border-radius: 22px; }
+  .unknown li { flex-direction: column; padding: 13px 0 14px; }
+  .all-nine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .all-nine a { gap: 9px; padding: 0 16px; font-size: 16px; }
+  .all-nine a.here { grid-column: 1 / -1; justify-content: center; }
+}
+@media (max-width: 360px) { .dt b { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .e-core::after, .e-node, .e-list li::before { transition: none; } }
+@media (min-width: 901px) and (max-width: 1100px) { .concept h3 { font-size: 26px; } }   /* the name keeps to two lines in the narrow column */
+@media (max-width: 380px) { .all-nine { gap: 14px 12px; } .all-nine a { gap: 6px; padding: 0 13px; font-size: 14px; letter-spacing: -.03em; } }

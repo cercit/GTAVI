@@ -1,0 +1,207 @@
+/* Day 7, GTA+. Its detail: the round VIP plate from the artwork, two screws and all. It comes back as the five door plates
+   and as the long "Members only" sign. Below: the guest list, a cash calculator with a cancel screen (plus.js), and a ticket with real notches. */
+
+/* Opening: words on the left, the four facts on the right, the door below */
+.plus-mark { color: var(--s-accent-ink); }
+.p-hero::after { display: none; }
+.p-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px 60px; }
+.p-hero .art { grid-area: 2 / 1; margin-top: 38px; aspect-ratio: 1240 / 630; border-radius: var(--s-r-xl); background: 50% 0 / cover no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
+.p-chips { flex: none; width: 344px; padding: 12px 30px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.p-chips span { display: block; padding-block: 11px 12px; font-size: 16px; line-height: 1.5; color: var(--s-ink-2); }
+.p-chips span + span { background: var(--s-groove) top / 100% 2px no-repeat; }
+.p-chips b { font-size: 19px; font-weight: 700; letter-spacing: -.035em; color: var(--s-ink); }
+
+/* At a glance: a membership card */
+.mcard { margin-top: 52px; padding: 32px var(--card-x) 30px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-4); }
+.mc-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; }
+.mc-brand { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -.05em; }
+.mc-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.mc-fields div { padding: 22px 36px 24px 0; background: var(--s-groove) top / 100% 2px no-repeat; }
+.mc-fields dt { font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--s-label); }
+.mc-fields dd { margin: 4px 0 0; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; text-wrap: pretty; }
+.mc-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 22px; background: var(--s-groove) top / 100% 2px no-repeat; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+
+/* What's behind the door: five plates, each a raised disc in a groove, held by two screws */
+.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px; }
+.plate { --screw: radial-gradient(circle, var(--s-off) 0 2.6px, transparent 3.3px); display: grid; place-items: center; width: 116px; height: 116px; margin-bottom: 22px; border: 12px solid transparent; border-radius: 50%; background: var(--screw) 5px 50% / 12px 12px no-repeat padding-box, var(--screw) calc(100% - 5px) 50% / 12px 12px no-repeat padding-box; box-shadow: var(--s-up-2), var(--s-in-2); position: relative; font-size: 19px; font-weight: 700; line-height: 1; letter-spacing: -.03em; color: var(--s-accent-ink); }
+.room h3 { margin-bottom: 8px; font-size: 20px; }
+.room p { font-size: 16.5px; line-height: 1.55; }
+
+/* Who it's for: the guest list */
+.guests { padding: 14px 36px 16px; border-radius: var(--s-r-l); box-shadow: var(--s-in-2); }
+.guests .g-head, .guests .g { display: grid; grid-template-columns: 28px minmax(0, .95fr) minmax(0, 1.25fr) minmax(0, 1.4fr); gap: 4px 24px; }
+.guests .g-head { padding-block: 12px; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+.guests .g { padding-block: 19px 20px; background: var(--s-groove) top / 100% 2px no-repeat; font-size: 16.5px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }
+.guests .tick { display: grid; place-items: center; width: 28px; height: 28px; margin-top: -1px; border-radius: 50%; background: var(--s-face); box-shadow: var(--s-knob); font-size: 14px; font-weight: 700; line-height: 1; color: var(--s-accent-ink); }
+.guests b { font-size: 17px; font-weight: 700; letter-spacing: -.025em; color: var(--s-ink); }
+.guests .g small { display: none; }
+
+/* The problem it solved: two sides, flat */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; }
+.duo .label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--s-accent-ink); }
+
+/* The sign: a long plate, screwed on like the VIP one */
+.neon-band { width: var(--page); margin: var(--part) auto 0; }
+.neon-sign { --screw: radial-gradient(circle, var(--s-off) 0 6px, transparent 7px); display: grid; place-items: center; grid-auto-flow: column; justify-content: center; column-gap: .24em; margin: 0; padding: 56px 84px 60px; border: 18px solid transparent; border-radius: 999px; background: var(--screw) 34px 50% / 20px 20px no-repeat padding-box, var(--screw) calc(100% - 34px) 50% / 20px 20px no-repeat padding-box; box-shadow: var(--s-up-4), var(--s-in-2); font-size: clamp(30px, 8vw, 112px); font-weight: 700; line-height: 1; letter-spacing: -.055em; white-space: nowrap; color: var(--s-ink); }
+.neon-sign .on { color: var(--s-accent-ink); }
+.neon-band .quote { max-width: 780px; margin-top: 46px; }
+.neon-band .who { display: block; max-width: 720px; margin-top: 16px; font-size: 16px; line-height: 1.55; text-wrap: pretty; color: var(--s-label); }
+@media (min-width: 901px) { .neon-band .quote, .neon-band .who { margin-left: calc(var(--head-col) + var(--col-gap)); } }
+
+/* How the club grew: the month the price changed */
+.ledger .price { font-variant-numeric: tabular-nums; }
+.ledger li.up .price { color: var(--s-accent-ink); }
+
+/* Stay or cancel: the calculator */
+.soc { display: grid; gap: 38px; }
+.calc { padding: 38px 44px 42px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.soc h3 { font-size: 24px; letter-spacing: -.035em; }
+.calc label { display: block; margin-top: 18px; font-size: 16px; line-height: 1.5; color: var(--s-label); }
+.calc label b { display: block; font-size: 23px; font-weight: 700; line-height: 1.35; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--s-ink); }
+/* Slider: a pressed track, an orange line as far as the raised knob. Chrome and Safari read the -webkit- rules, Firefox the -moz- ones;
+   they cannot share one rule. --at (0 to 1) comes from plus.js */
+.calc [type=range] { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .478) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: none; cursor: pointer; }
+.calc [type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.calc [type=range]::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.calc [type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.calc [type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.calc [type=range]:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.calc [type=range]:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.calc [type=range]:focus-visible { outline-offset: 0; border-radius: 24px; }
+/* The free month: a switch. The real checkbox lies invisible on top of it */
+.calc .chk { position: relative; display: flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 10px; line-height: 1.4; color: var(--s-ink-2); cursor: pointer; }
+.chk input { position: absolute; left: 0; width: 60px; height: 34px; margin: 0; opacity: 0; cursor: pointer; }
+.chk i { flex: none; width: 60px; height: 34px; padding: 4px; border-radius: 34px; box-shadow: var(--s-in-1); }
+.chk i::before { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, var(--s-off) 0 4px, transparent 4.8px), var(--s-face); box-shadow: var(--s-knob); transition: transform .35s var(--s-ease); }
+.chk input:checked + i::before { transform: translateX(26px); background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); }
+.chk input:focus-visible + i { outline: var(--s-focus); outline-offset: 3px; }
+
+.calc .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 26px; }
+.calc .side { padding: 24px 28px 26px; border-radius: 28px; box-shadow: var(--s-in-2); }
+.calc .side b { display: block; margin-top: 4px; font-size: 42px; font-weight: 700; line-height: 1.12; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.calc .side.plus b { color: var(--s-accent-ink); }
+.calc .side small { display: block; min-height: 4.5em; margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: pretty; color: var(--s-ink-2); }   /* three lines, so nothing moves while the slider is dragged */
+.calc .verdict { min-height: 3.3em; margin: 28px 0 0; }
+.calc .verdict b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--s-accent-ink); }
+.door { display: flex; justify-content: space-between; align-items: center; gap: 24px 44px; padding: 34px 44px 36px; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.door p { margin-top: 8px; }
+.door .s-btn { flex: none; }
+
+/* The cancel screen */
+.dlg { scroll-padding-block: 32px; width: min(720px, calc(100vw - 36px)); max-height: calc(100dvh - 36px); padding: 0; overflow: auto; border: 0; border-radius: var(--s-r-xl); background: var(--s-bg); color: var(--s-ink); box-shadow: 0 30px 80px rgb(0 0 0 / .4); }
+.dlg::backdrop { background: rgb(20 18 18 / .5); }
+.dlg .dl-in { padding: 42px 44px 44px; }
+.dlg h3 { font-size: 32px; letter-spacing: -.045em; }
+.dlg .sub { margin: 10px 0 26px; font-size: 16px; line-height: 1.55; text-wrap: pretty; color: var(--s-label); }
+.dlg .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.dlg .lists > div { padding: 22px 26px 20px; border-radius: 28px; box-shadow: var(--s-in-2); }
+.dlg .label { font-weight: 600; }
+.dlg ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; color: var(--s-ink-2); }
+.dlg li { position: relative; padding: 6px 0 6px 26px; }
+.dlg li::before { position: absolute; left: 0; font-weight: 700; }
+.dlg .lose li::before { content: "\2715"; }
+.dlg .keep li::before { content: "\2713"; }
+.dlg .lose .label, .dlg .lose li::before { color: var(--s-bad); }
+.dlg .keep .label, .dlg .keep li::before { color: var(--s-ok); }
+.dlg .acts { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 32px; }
+.dlg .result { margin: 28px 0 0; font-size: 18px; line-height: 1.55; text-wrap: pretty; color: var(--s-ink-2); }
+.dlg .result b { font-weight: 700; color: var(--s-accent-ink); }
+.dlg .close-row { margin-top: 22px; }
+.dlg [hidden] { display: none; }
+
+/* Growth: seven quarters on one groove */
+.growth { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; padding-top: 52px; }
+.growth::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 12px; border-radius: 12px; box-shadow: var(--s-in-1); }
+.gt { position: relative; }
+.gt::before { content: ""; position: absolute; top: -52px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-knob); }
+.gt small { display: block; font-size: 14px; line-height: 1.4; color: var(--s-label); }
+.gt b { display: block; margin-top: 6px; font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
+
+/* What Take-Two said, and what players complain about */
+.quotes { margin-top: 40px; padding: 10px 36px 12px; border-radius: var(--s-r-l); box-shadow: var(--s-in-2); }
+.q-card { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 30px; padding-block: 24px 26px; }
+.q-card + .q-card { background: var(--s-groove) top / 100% 2px no-repeat; }
+.q-card .d { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--s-accent-ink); }
+.q-card .d small { display: block; font-size: 15px; font-weight: 400; line-height: 1.45; color: var(--s-label); }
+.q-card blockquote { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; letter-spacing: -.015em; text-wrap: pretty; color: var(--s-ink); }
+.q-card p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--s-label); }
+.complaint { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2px 36px; padding-block: 24px 26px; background: var(--s-groove) top / 100% 2px no-repeat; }
+.complaint:first-child { padding-top: 4px; background: none; }
+.complaint .fact { --dot: var(--s-bad); }
+.complaint h4 { font-size: 20px; }
+.complaint p { grid-area: 1 / 2 / span 2; }
+
+/* The ticket: the notches are really cut out, so the shadow comes from a filter that follows the shape */
+.ticket { --stub: 200px; --cut: 100% - var(--stub); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); filter: drop-shadow(9px 9px 10px var(--s-lo)) drop-shadow(-9px -9px 10px var(--s-hi)); }
+.ticket::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--s-r-l); background: radial-gradient(circle, var(--s-off) 0 2px, transparent 2.6px) calc(var(--cut) + 6px) 50% / 12px 14px repeat-y, var(--s-bg);
+  -webkit-mask: radial-gradient(circle at calc(var(--cut)) 0, transparent 15px, #000 15.6px) 0 0 / 100% 51% no-repeat, radial-gradient(circle at calc(var(--cut)) 100%, transparent 15px, #000 15.6px) 0 100% / 100% 51% no-repeat;
+  mask: radial-gradient(circle at calc(var(--cut)) 0, transparent 15px, #000 15.6px) 0 0 / 100% 51% no-repeat, radial-gradient(circle at calc(var(--cut)) 100%, transparent 15px, #000 15.6px) 0 100% / 100% 51% no-repeat; }
+.ticket .main { padding: 34px 44px 38px; }
+.ticket h3 { margin: 4px 0 14px; font-size: 28px; letter-spacing: -.045em; line-height: 1.15; }
+.ticket p { margin-bottom: 10px; font-size: 16.5px; line-height: 1.55; }
+.stub { display: flex; flex-direction: column; justify-content: center; padding: 20px; text-align: center; font-size: 16px; line-height: 1.5; color: var(--s-ink-2); }
+.stub b { margin-bottom: 6px; font-size: 84px; font-weight: 700; line-height: .95; letter-spacing: -.05em; color: var(--s-accent-ink); }
+.chapter .after-ticket { margin-top: 38px; }
+
+@media (max-width: 1100px) {
+  .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
+  .calc, .door { padding-inline: 32px; }
+  .door { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 1200px) {
+  /* The seven quarters stand upright, like the timeline above */
+  .growth { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0 0 0 42px; }
+  .growth::before { top: 4px; bottom: 4px; left: 6px; right: auto; width: 12px; height: auto; }
+  .gt { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: baseline; }
+  .gt::before { top: 1px; left: -42px; }
+  .gt small { font-size: 15px; white-space: nowrap; }
+  .gt b { margin: 0; font-size: 18px; }
+}
+@media (max-width: 1000px) {
+  .p-hero .wrap { flex-direction: column; align-items: stretch; }
+  .p-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; width: auto; }
+  .p-chips span:nth-child(2) { background: none; }
+  .mc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .p-hero .art { margin-top: 26px; aspect-ratio: 1; background-position: 42% 0; }
+  .p-chips { display: block; padding: 8px 26px; }
+  .p-chips span:nth-child(2) { background: var(--s-groove) top / 100% 2px no-repeat; }
+  .mcard { margin-top: 34px; padding-block: 24px; }
+  .mc-fields, .mc-strip { grid-template-columns: minmax(0, 1fr); }
+  .mc-fields div { padding: 16px 0 17px; }
+  .mc-strip { gap: 4px; padding-top: 18px; }
+  .rooms { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .room { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 20px; }
+  .plate { grid-row: span 2; width: 92px; height: 92px; margin: 0; border-width: 8px; font-size: 16px; }
+  .guests { padding: 6px 24px 8px; border-radius: 28px; }
+  .guests .g-head { display: none; }
+  .guests .g { grid-template-columns: 28px minmax(0, 1fr); gap: 6px 16px; }
+  .guests .g-head + .g { background: none; }
+  .guests .g > :nth-child(n+3) { grid-column: 2; }
+  .guests .g small { display: block; font-size: 14px; line-height: 1.4; color: var(--s-label); }
+  .duo, .calc .vs, .dlg .lists { grid-template-columns: minmax(0, 1fr); }
+  .calc .vs, .dlg .lists { gap: 20px; }
+  .neon-sign { padding: 30px 24px 32px; border-width: 9px; background-position: 7px 50%, calc(100% - 7px) 50%; --screw: radial-gradient(circle, var(--s-off) 0 3.5px, transparent 4.3px); }
+  .neon-band .quote { margin-top: 32px; }
+  .calc { padding: 26px 22px 28px; }
+  .calc .side { padding: 20px 24px 22px; }
+  .calc .side small { min-height: 0; }
+  .calc .side.cards small { min-height: 4.5em; }
+  .calc .verdict { min-height: 6.6em; }
+  .door { padding: 26px 24px 30px; }
+  .dlg .dl-in { padding: 30px 22px 32px; }
+  .dlg .lists > div { padding: 18px 22px 16px; }
+  .dlg .acts .s-btn { flex: 1 1 100%; }
+  .quotes { padding: 4px 24px 6px; border-radius: 28px; }
+  .q-card, .complaint { grid-template-columns: minmax(0, 1fr); }
+  .complaint p { grid-area: auto; margin-top: 6px; }
+  .ticket { --stub: 150px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--stub); }
+  .ticket::before { background: radial-gradient(circle, var(--s-off) 0 2px, transparent 2.6px) 50% calc(var(--cut) + 6px) / 14px 12px repeat-x, var(--s-bg);
+    -webkit-mask: radial-gradient(circle at 0 calc(var(--cut)), transparent 13px, #000 13.6px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% calc(var(--cut)), transparent 13px, #000 13.6px) 100% 0 / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 calc(var(--cut)), transparent 13px, #000 13.6px) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% calc(var(--cut)), transparent 13px, #000 13.6px) 100% 0 / 51% 100% no-repeat; }
+  .ticket .main { padding: 26px 24px 28px; }
+  .stub b { margin-bottom: 2px; font-size: 60px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .concept h3 { font-size: 26px; } }   /* the name keeps to two lines in the narrow column */
+@media (prefers-reduced-motion: reduce) { .chk i::before { transition: none; } }

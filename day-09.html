@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTA VI as a product: the launch playbook and how 8 products lead in | Day 9</title>
+<title>GTA VI as a product: the launch playbook | Day 9</title>
 <meta name="description" content="GTA VI as a product: the $79.99 price, two delays, the launch playbook, and how the other eight Rockstar products lead into it.">
-<meta property="og:title" content="GTA VI as a product: the launch playbook and how 8 products lead in | Day 9">
+<meta property="og:title" content="GTA VI as a product: the launch playbook | Day 9">
 <meta property="og:image" content="https://samsm.vercel.app/GTAVI/assets/share-d09.jpg">
 <!-- Sharing and search tags -->
 <meta property="og:image:width" content="1200">
@@ -19,20 +20,20 @@
 <meta name="author" content="Sameer Mittimani">
 <link rel="canonical" href="https://samsm.vercel.app/GTAVI/day-09.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="days.js"></script>
-<script src="launch.js"></script>
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/fonts.css">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="days/day-09.css">
+<script src="days.js?v=51"></script>
+<script src="launch.js?v=51"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://samsm.vercel.app/#person","name":"Sameer Mittimani","url":"https://samsm.vercel.app/","sameAs":["https://github.com/cercit"]},{"@type":"Article","@id":"https://samsm.vercel.app/GTAVI/day-09.html#article","headline":"Day 9: GTA VI, launch day","description":"GTA VI broken down as a product on launch day: $79.99, PS5 and Xbox Series X|S, two delays, 13 years after GTA V, and how the other eight Rockstar products lead into it. Day 9 of 9 Rockstar products.","datePublished":"2026-11-19","inLanguage":"en","image":{"@type":"ImageObject","url":"https://samsm.vercel.app/GTAVI/assets/share-d09.jpg","width":1200,"height":630},"mainEntityOfPage":{"@type":"WebPage","@id":"https://samsm.vercel.app/GTAVI/day-09.html"},"url":"https://samsm.vercel.app/GTAVI/day-09.html","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"isPartOf":{"@id":"https://samsm.vercel.app/GTAVI/#series"},"position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sameer Mittimani","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"9 Rockstar products","item":"https://samsm.vercel.app/GTAVI/"},{"@type":"ListItem","position":3,"name":"Day 9","item":"https://samsm.vercel.app/GTAVI/day-09.html"}]}]}</script>
 </head>
 <body class="theme-launch">
 
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="gtavi"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="gtavi"></script>
 
-<section class="g-hero" id="hero">
-  <picture class="art">
+<section class="hero g-hero" id="hero">
+  <picture class="art s-window">
     <source media="(max-width: 720px)" srcset="assets/g-hero-phone.jpg" width="900" height="1600">
     <img src="assets/g-hero.jpg" width="1920" height="1080" fetchpriority="high" alt="Official Grand Theft Auto VI artwork: Jason and Lucia walking away from a petrol station robbery, with the GTA VI logo">
   </picture>
@@ -41,9 +42,9 @@
       <div class="meta"><span class="label">Product 09 / 09</span><span class="label">19 November</span></div>
       <h1 class="display">GTA VI</h1>
       <p class="lede">Launch day. A new single-player Grand Theft Auto, set in Vice City, thirteen years after GTA V. Everything in the last eight days leads here.</p>
-      <div class="g-chips"><span><b>$79.99</b> standard (US)</span><span><b>PS5</b> &middot; <b>Xbox Series X|S</b></span><span><b>Single-player</b> at launch</span><span><b>No PC</b> date yet</span></div>
+      <div class="g-chips facts"><span class="fact"><b>$79.99</b> standard (US)</span><span class="fact"><b>PS5</b> &middot; <b>Xbox Series X|S</b></span><span class="fact"><b>Single-player</b> at launch</span><span class="fact"><b>No PC</b> date yet</span></div>
       <div class="countdown" id="countdown" aria-live="polite">
-        <span class="cd-label">Launches at midnight, your time</span>
+        <span class="cd-label fact">Launches at midnight, your time</span>
         <div class="cd-row"><div><b id="cd-d">0</b><small>days</small></div><div><b id="cd-h">00</b><small>hours</small></div><div><b id="cd-m">00</b><small>min</small></div><div><b id="cd-s">00</b><small>sec</small></div></div>
         <p class="cd-out" id="cd-out" hidden>Out now on PS5 and Xbox Series X|S</p>
       </div>
@@ -54,14 +55,14 @@
 <main>
 <div class="wrap">
   <div class="gcase rise" role="group" aria-label="GTA VI at a glance">
-    <div class="gc-top"><span class="gc-title">Grand Theft Auto VI</span><span class="gc-tag">Launch edition</span></div>
-    <dl class="gc-fields">
-      <div><dt>Type</dt><dd>A new single-player open-world crime game</dd></div>
-      <div><dt>Made by</dt><dd>Rockstar Games, published by Take-Two</dd></div>
-      <div><dt>Launches</dt><dd>19 November 2026 on PS5 and Xbox Series X|S</dd></div>
-      <div><dt>Price</dt><dd>$79.99 standard, $99.99 Ultimate Edition (US)</dd></div>
-      <div><dt>Makes money by</dt><dd>Game sales first. In-game purchases are listed, with no prices yet</dd></div>
-      <div><dt>PM concept</dt><dd>Go-to-market strategy</dd></div>
+    <div class="gc-top"><span class="gc-title">Grand Theft Auto VI</span><span class="gc-tag fact">Launch edition</span></div>
+    <dl class="gc-fields dossier">
+      <div><dt class="label">Type</dt><dd>A new single-player open-world crime game</dd></div>
+      <div><dt class="label">Made by</dt><dd>Rockstar Games, published by Take-Two</dd></div>
+      <div><dt class="label">Launches</dt><dd>19 November 2026 on PS5 and Xbox Series X|S</dd></div>
+      <div><dt class="label">Price</dt><dd>$79.99 standard, $99.99 Ultimate Edition (US)</dd></div>
+      <div><dt class="label">Makes money by</dt><dd>Game sales first. In-game purchases are listed, with no prices yet</dd></div>
+      <div><dt class="label">PM concept</dt><dd>Go-to-market strategy</dd></div>
     </dl>
   </div>
 
@@ -95,10 +96,10 @@
     <div class="chapter-head"><span class="num">02</span><h2 class="display">Who it's for</h2></div>
     <div class="col"><p>Rockstar hasn't published who it's building for. These are the people the launch is aimed at.</p></div>
     <div class="gcards">
-      <div class="gcard rise"><h4>The story player</h4><p>Has waited thirteen years for a new GTA story. On 19 November, that's all there is: Take-Two calls it "a single-player experience".</p></div>
-      <div class="gcard rise"><h4>The new-console owner</h4><p>PS5 and Xbox Series X|S only. Rockstar says it "plays best on PlayStation 5". Older Xboxes can only stream it through the cloud.</p></div>
-      <div class="gcard rise"><h4>The collector</h4><p>Pays $20 more for the Ultimate Edition: extra cars, weapons, clothes and missions woven into the story.</p></div>
-      <div class="gcard rise"><h4>The GTA Online regular</h4><p>Gets a free month of GTA+ with a digital pre-order. It works in GTA Online and the older games, not in GTA VI.</p></div>
+      <div class="gcard rise"><h3 class="small">The story player</h3><p>Has waited thirteen years for a new GTA story. On 19 November, that's all there is: Take-Two calls it "a single-player experience".</p></div>
+      <div class="gcard rise"><h3 class="small">The new-console owner</h3><p>PS5 and Xbox Series X|S only. Rockstar says it "plays best on PlayStation 5". Older Xboxes can only stream it through the cloud.</p></div>
+      <div class="gcard rise"><h3 class="small">The collector</h3><p>Pays $20 more for the Ultimate Edition: extra cars, weapons, clothes and missions woven into the story.</p></div>
+      <div class="gcard rise"><h3 class="small">The GTA Online regular</h3><p>Gets a free month of GTA+ with a digital pre-order. It works in GTA Online and the older games, not in GTA VI.</p></div>
     </div>
   </section>
 
@@ -117,8 +118,8 @@
   </section>
 </div>
 
-<section class="g-band" style="background-image:url('assets/g-vice.jpg')">
-  <div class="g-band-in">
+<section class="band band-right g-band" style="background-image:url('assets/g-vice.jpg')">
+  <div class="g-band-in wrap">
     <p class="script" aria-hidden="true">Vice City</p>
     <p class="quote rise">"Pre-orders for Grand Theft Auto VI are tracking far in excess of our initial expectations."</p>
     <span class="who">Strauss Zelnick, Take-Two's CEO, ten days before launch. He didn't give a number.</span>
@@ -136,7 +137,7 @@
     </ul>
   </section>
 
-  <section class="chapter">
+  <section class="chapter wide">
     <div class="chapter-head"><span class="num">05</span><h2 class="display">The launch playbook</h2></div>
     <div class="col"><p>A launch is built long before launch day. Here's how Rockstar built this one, step by step.</p></div>
     <ol class="steps">
@@ -150,7 +151,7 @@
     <p class="bcg-note">Zelnick told the Wall Street Journal that a "very high profile release" had shipped on schedule and "had to pull the title after shipping because it didn't work". He used it to explain why GTA VI could wait.</p>
   </section>
 
-  <section class="chapter" id="eight">
+  <section class="chapter wide" id="eight">
     <div class="chapter-head"><span class="num">06</span><h2 class="display">How the eight come together</h2></div>
     <div class="col"><p>Eight products in eight days, and each one leads into this launch differently. Tap one to see how.</p></div>
     <div class="eight">
@@ -204,10 +205,10 @@
 
     <h3 class="sub-h">What people complain about</h3>
     <div class="gcomplaints">
-      <div class="gx rise"><span class="label">Complaint</span><h4>Two delays</h4><p>From a 2025 window to May 2026, then to November 2026. Rockstar apologised both times.</p></div>
-      <div class="gx rise"><span class="label">Complaint</span><h4>30fps, even on PS5 Pro</h4><p>Rockstar's target is 30fps on every console. IGN reported fans split over it, especially people who bought a PS5 Pro.</p></div>
-      <div class="gx rise"><span class="label">Complaint</span><h4>$80 for a code in a box</h4><p>A higher price than most new games, no disc in the box, and a download of up to 212 GB.</p></div>
-      <div class="gx rise"><span class="label">Complaint</span><h4>No PC version</h4><p>PC players have no date. GTA V reached PC in April 2015, about a year and a half after it launched on consoles.</p></div>
+      <div class="gx rise"><span class="fact">Complaint</span><h4>Two delays</h4><p>From a 2025 window to May 2026, then to November 2026. Rockstar apologised both times.</p></div>
+      <div class="gx rise"><span class="fact">Complaint</span><h4>30fps, even on PS5 Pro</h4><p>Rockstar's target is 30fps on every console. IGN reported fans split over it, especially people who bought a PS5 Pro.</p></div>
+      <div class="gx rise"><span class="fact">Complaint</span><h4>$80 for a code in a box</h4><p>A higher price than most new games, no disc in the box, and a download of up to 212 GB.</p></div>
+      <div class="gx rise"><span class="fact">Complaint</span><h4>No PC version</h4><p>PC players have no date. GTA V reached PC in April 2015, about a year and a half after it launched on consoles.</p></div>
     </div>
   </section>
 

@@ -1,0 +1,165 @@
+/* Day 6, Shark Cards. Its detail: the five cards lie as a fan on the table of the artwork (sharks.js draws them, a tap turns one over).
+   Below: the price ladder, a "play or pay" calculator, a bank statement as the timeline, and what the 2022 reset changed. */
+
+/* Opening: words on the left, the counter on the right, the cards on the table */
+.s-hero { grid-template-columns: minmax(0, 1fr); }
+.s-hero::after { display: none; }
+.s-hero .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px 60px; }
+.s-hero .display em { font-style: normal; color: var(--s-accent-ink); }
+.tally { flex: none; padding: 22px 32px 24px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.tally span { display: block; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+.tally b { display: block; min-width: 9.1ch; font-size: 38px; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--s-ink); }
+.tabletop { --card: 236px; grid-area: 2 / 1; min-width: 0; container-type: inline-size; margin-top: 38px; border-radius: var(--s-r-xl); background: 50% 0 / cover no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
+.fan { --step: min(230px, calc((100cqw - 90px - var(--card)) / 4)); position: relative; height: 510px; }
+.fan-hint { margin: 20px 0 0; font-size: 15px; line-height: 1.5; text-align: center; color: var(--s-label); }
+
+/* A card: the same material as the page; the fin has the colour that tells the cards apart */
+.scard { position: relative; flex: none; width: var(--card); aspect-ratio: 1.586; padding: 0; border: 0; border-radius: 24px; background: none; perspective: 1000px; cursor: pointer; }
+.sc-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--s-ease); }
+.scard.flip .sc-in { transform: rotateY(180deg); }
+.sc-face { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 16px 16px 17px 18px; overflow: hidden; border-radius: 24px; background: var(--s-bg); box-shadow: 0 12px 28px rgb(0 0 0 / .4), inset 1px 1px 2px var(--s-hi); text-align: left; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: box-shadow .22s var(--s-ease); }
+.scard:active .sc-face { box-shadow: 0 3px 8px rgb(0 0 0 / .4), var(--s-in-2); }
+.sc-back { transform: rotateY(180deg); }
+.sc-top { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--s-label); }
+.sc-fin { position: absolute; right: 18px; bottom: -1px; width: 88px; fill: var(--fin); }
+.sc-name { margin-top: 5px; font-size: 27px; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; white-space: nowrap; color: var(--s-ink); transition: color .2s ease; }
+.scard:hover .sc-name { color: var(--s-accent-ink); }
+.sc-gta { margin-top: auto; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--s-ink-2); }
+.sc-usd { font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -.05em; color: var(--s-accent-ink); }
+.sc-rate { margin-top: auto; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--s-ink); }
+.sc-old { font-size: 14px; line-height: 1.4; letter-spacing: -.035em; white-space: nowrap; color: var(--s-label); }
+.s-tiger { --fin: #ee8a2f; } .s-bull { --fin: #3b8ee0; } .s-white { --fin: #7fa6b9; } .s-whale { --fin: #7a5ae6; } .s-mega { --fin: var(--s-ink); }
+@media (min-width: 1201px) {
+  .scard { --n: calc(var(--i) - 2); position: absolute; left: 50%; bottom: 72px; z-index: calc(var(--i) + 1); margin-left: calc(var(--card) / -2); transform: translate(calc(var(--n) * var(--step)), calc(var(--n) * var(--n) * 8px)) rotate(calc(var(--n) * 3.5deg)); }
+  .scard:hover, .scard:focus-visible { z-index: 9; }
+}
+.scard:focus-visible { border-radius: 24px; outline: 3px solid var(--s-accent); }
+
+/* Who it's for: four kinds of account */
+.holders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.holder { padding: 26px 30px 30px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.holder h3 { margin: 4px 0 8px; font-size: 20px; }
+.holder p { font-size: 16.5px; line-height: 1.55; }
+
+/* The price ladder, and each card before and after December 2022: a pressed track for each card.
+   sharks.js sets --w and adds .grow when the chart is reached */
+.ladder, .reset { padding: 38px 44px 40px; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.ladder, .ba { display: grid; gap: 22px; }
+.ladder { margin-top: 10px; }
+.lr, .ba-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; line-height: 1.4; }
+.ln { font-weight: 600; white-space: nowrap; color: var(--s-ink); }
+.ln small { margin-left: 5px; font-size: 15px; font-weight: 400; color: var(--s-label); }
+.lr b, .ba-row b { min-width: 112px; font-size: 18px; font-weight: 700; letter-spacing: -.03em; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ba-row b { min-width: 160px; }
+.lt, .ba-bars { position: relative; display: block; height: 24px; padding: 6px; border-radius: 24px; box-shadow: var(--s-in-1); }
+.lt i, .ba-bars i { display: block; width: 0; height: 12px; border-radius: 12px; background: var(--s-off); transition: width 1s var(--s-ease); }
+.grow .lt i, .ba.grow i { width: var(--w); }
+.s-mega .lt i { background: var(--s-accent); }
+/* before (grey) lies on now (orange), so the orange end is what each card gained */
+.ba-bars { display: grid; }
+.ba-bars i { grid-area: 1 / 1; }
+.ba-bars i.o { z-index: 1; }
+.ba-bars i.n, .legend i.n { background: var(--s-accent); }
+.ba-bars em { position: absolute; left: 22px; top: 0; font-size: 14px; font-style: normal; line-height: 24px; color: var(--s-bad); }
+.ba-red b { color: var(--s-bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 28px; padding-top: 24px; background: var(--s-groove) top / 100% 2px no-repeat; font-size: 15px; line-height: 1.5; color: var(--s-label); }
+.legend span { display: flex; align-items: center; gap: 10px; }
+.legend i { width: 22px; height: 10px; border-radius: 10px; background: var(--s-off); }
+
+/* Grind or pay */
+.gp { margin-top: 10px; padding: 40px 44px 42px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.gp .ctl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 90px; }
+.gp label { display: block; font-size: 16px; line-height: 1.5; color: var(--s-label); }
+.gp label b { display: block; font-size: 23px; font-weight: 700; line-height: 1.35; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--s-ink); }
+/* Slider: a pressed track, an orange line as far as the raised knob. Chrome and Safari read the -webkit- rules, Firefox the -moz- ones;
+   they cannot share one rule. --at (0 to 1) comes from sharks.js */
+.gp input { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .5) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: none; cursor: pointer; }
+.gp input::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.gp input::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.gp input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.gp input::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.gp input:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.gp input:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.gp input:focus-visible { outline-offset: 0; border-radius: 24px; }
+
+.gp .vs2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 24px; }
+.gp .side { align-self: stretch; padding: 24px 28px 26px; border-radius: 28px; box-shadow: var(--s-in-2); }
+.gp .side b { display: block; margin-top: 4px; font-size: 42px; font-weight: 700; line-height: 1.12; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.gp .side.pay b { color: var(--s-accent-ink); }
+.gp .side small { display: block; min-height: 3em; margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: balance; color: var(--s-ink-2); }   /* two lines, so nothing moves while a slider is dragged */
+.gp .or { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; box-shadow: var(--s-up-1); font-size: 16px; font-weight: 600; line-height: 1; color: var(--s-ink-2); }
+.gp .note { margin-top: 28px; }
+.gp .note b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--s-accent-ink); }
+
+/* The statement: a bank statement, so a table; the dot says what kind of entry it is */
+.statement { margin-top: 40px; padding: 14px 36px 16px; border-radius: var(--s-r-l); box-shadow: var(--s-in-2); }
+.statement > div { display: grid; grid-template-columns: 124px minmax(0, 1fr) 84px; gap: 4px 28px; padding-block: 17px 18px; font-size: 17px; line-height: 1.5; color: var(--s-ink-2); }
+.statement .head { padding-block: 12px; font-size: 15px; color: var(--s-label); }
+.statement .row-st { background: var(--s-groove) top / 100% 2px no-repeat; }
+.statement .row-st span { text-wrap: pretty; }
+.statement .d { font-size: 16px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--s-label); }
+.statement .t { font-size: 15px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
+.statement .t::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; vertical-align: 1px; background: var(--s-off); }
+.statement .t.cr::before { background: var(--s-ok); }
+.statement .t.dr::before { background: var(--s-accent); }
+
+@media (max-width: 1200px) {
+  /* No room for a fan: three cards and two below, still on the table */
+  .tabletop { --card: 220px; }
+  .fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 704px; height: auto; margin-inline: auto; padding: 270px 0 40px; }
+  .sc-fin { right: 16px; width: 78px; }
+  .sc-old { white-space: normal; }
+  .sc-usd { font-size: 32px; }
+}
+@media (max-width: 1100px) {
+  .gp .ctl { gap: 24px 48px; }
+  .ladder, .reset { padding: 32px 32px 34px; }
+  .lr, .ba-row { grid-template-columns: 1fr auto; column-gap: 12px; }
+  .lr b, .ba-row b { min-width: 0; }
+  .lt, .ba-bars { grid-column: 1 / -1; grid-row: 2; }
+  .gp { padding: 32px 32px 34px; }
+  .statement { padding-inline: 28px; }
+}
+@media (max-width: 900px) { .s-hero .wrap { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 760px) {
+  .tally { align-self: stretch; padding: 18px 26px 20px; }
+  .tally b { font-size: min(38px, 9.4vw); }
+  .holders, .gp .ctl, .gp .vs2 { grid-template-columns: minmax(0, 1fr); }
+  .holders { gap: 22px; }
+  .holder { padding: 22px 24px 25px; border-radius: 26px; }
+  .gp .or { justify-self: center; }
+  .gp .side small { min-height: 0; }
+  .gp .side.pay small { min-height: 3em; }
+  .statement > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .statement .head { display: none; }
+  .statement .row-st:nth-child(2) { background: none; }
+  .statement .row-st > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 700px) {
+  /* The cards become a row to swipe, coming out from under the picture */
+  .tabletop { --card: 244px; margin-top: 26px; border-radius: 0; background-size: 0 0; box-shadow: none; container-type: normal; }
+  .tabletop::before { content: ""; display: block; aspect-ratio: 1.15; border-radius: var(--s-r-xl); background: inherit; background-size: cover; background-position: 66% 0; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
+  .fan { flex-wrap: nowrap; max-width: none; justify-content: flex-start; gap: 18px; margin: -104px -18px 0; padding: 20px 34px 34px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 34px; scrollbar-width: none; }
+  .fan::-webkit-scrollbar { display: none; }
+  .scard { scroll-snap-align: start; }
+  .sc-face { box-shadow: 0 8px 18px rgb(0 0 0 / .3), inset 1px 1px 2px var(--s-hi); }
+  .fan-hint { margin-top: 0; }
+  .fan-hint::before { content: "Swipe the cards · "; }
+  .ladder, .reset { padding: 26px 24px 28px; }
+  .gp { padding: 26px 22px 28px; }
+  .gp .side { padding: 20px 24px 22px; }
+  .statement { padding: 8px 24px 10px; border-radius: 28px; }
+}
+/* "GTA$10M" is the widest of the three figures: a wider field and a slightly smaller size keep it off the edge */
+@media (min-width: 761px) {
+  .stats { grid-template-columns: .9fr 1.24fr .98fr; }
+  .stat b { font-size: clamp(34px, 3.3vw, 48px); }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .concept h3 { font-size: 23px; } }   /* the name keeps to two lines in the narrow column */
+@media (max-width: 380px) {
+  .ladder, .reset { padding-inline: 20px; }
+  .lr { column-gap: 8px; }
+  .lr b { font-size: 16px; }
+  .ln small { margin-left: 2px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-in, .sc-face, .lt i, .ba-bars i { transition: none; } }

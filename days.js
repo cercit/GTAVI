@@ -24,14 +24,6 @@ const DAYS = [
 
 const pad = n => String(n).padStart(2, "0");
 
-// Shared: nav turns solid once you scroll past the top of the artwork
-document.addEventListener("DOMContentLoaded", () => {
-  const nav = document.querySelector(".nav");
-  if (!nav) return;
-  const set = () => nav.classList.toggle("solid", scrollY > 80);
-  set(); addEventListener("scroll", set, { passive: true });
-});
-
 // Shared tools for the day pages (reading progress, share links, fact / view labels) live in
 // shell.css and shell.js. They are loaded from here, so every day page gets them with no extra tags.
 // The hub (index.html) has its own and skips this.

@@ -1,7 +1,7 @@
 // Day 5 (Rockstar Games Launcher) effects.
 // 1. Hero app window: library tiles you can select; a download bar fills, then turns into PLAY.
 // 2. Store-fee calculator: what the publisher keeps per sale on Steam, Epic, or its own launcher.
-// 3. Sidebar: highlights the section you're reading.
+// 3. Section menu: on a phone the row keeps the current section in view (soft.js marks it).
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -54,18 +54,22 @@
       const k = { steam: steamKeep(gross), epic: gross * 0.88, own: gross };
       for (const s of ["steam", "epic", "own"]) { out[s].textContent = fmt(k[s]); bars[s].style.width = (k[s] / gross * 100) + "%"; }
       gap.textContent = fmt(gross - k.steam);
+      for (const r of [price, copies]) r.style.setProperty("--at", (r.value - r.min) / (r.max - r.min));   // the orange line up to the knob
     }
     price.addEventListener("input", update); copies.addEventListener("input", update); update();
   }
 
-  /* ---------- 3. Sidebar ---------- */
-  function sidebar() {
-    const links = [...document.querySelectorAll(".l-side a")];
-    if (!links.length) return;
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-40% 0px -55% 0px" });
-    links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  /* ---------- 3. Section menu: soft.js marks the part being read; on a phone the row follows it ---------- */
+  function menu() {
+    const nav = document.querySelector(".l-side");
+    if (!nav) return;
+    let wait = 0;
+    const centre = () => {
+      const now = nav.querySelector("[aria-current]");
+      if (now && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: now.offsetLeft - (nav.clientWidth - now.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    };
+    // a short wait: a jump passes several sections, and the row should move once
+    new MutationObserver(() => { clearTimeout(wait); wait = setTimeout(centre, 160); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
   }
 
   function reveal() {
@@ -73,5 +77,5 @@
     document.querySelectorAll(".rise").forEach(el => io.observe(el));
   }
 
-  document.addEventListener("DOMContentLoaded", () => { app(); fees(); sidebar(); reveal(); });
+  document.addEventListener("DOMContentLoaded", () => { app(); fees(); menu(); reveal(); });
 })();

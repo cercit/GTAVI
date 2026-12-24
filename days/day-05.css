@@ -1,0 +1,144 @@
+/* Day 5, Rockstar Games Launcher. Its detail: the page works like the app. The launcher stands on its own artwork as on a
+   desktop (launcher.js), a section menu stays beside the text, and a calculator shows what a store keeps. */
+
+/* Opening: the artwork is the desktop, the app window lies on it */
+.l-hero::after { display: none; }
+.desk { grid-area: 2 / 1; min-width: 0; margin-top: 38px; padding: 168px 60px 60px; border-radius: var(--s-r-xl); background: 50% 0 / cover no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
+
+.appwin { padding: 0 30px 32px; border-radius: 32px; background: var(--s-bg); box-shadow: 0 18px 44px rgb(0 0 0 / .42); }
+.appbar { display: flex; align-items: center; gap: 12px; min-height: 66px; font-size: 15px; font-weight: 600; color: var(--s-ink-2); }
+.appbar img { width: 26px; height: 26px; border-radius: 8px; }
+.appbar .wc { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 400; letter-spacing: .5em; margin-right: -.5em; color: var(--s-label); }
+.appbody { display: grid; grid-template-columns: 176px minmax(0, 1fr) 306px; gap: 34px; }
+
+/* Its menu is a drawing, not links: a pressed track, the open page raised */
+.appside { display: flex; flex-direction: column; gap: 4px; align-self: start; padding: 7px; border-radius: 26px; box-shadow: var(--s-in-1); }
+.appside span { padding: 10px 17px; border-radius: 19px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--s-label); }
+.appside span.on { background: var(--s-face); box-shadow: var(--s-knob); font-weight: 600; color: var(--s-ink); }
+
+/* The library: game boxes. The chosen one has the ring */
+.applib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-content: start; }
+.lib-tile { aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 18px; background: var(--s-bg) center / cover no-repeat; box-shadow: var(--s-up-2); outline: 3px solid transparent; outline-offset: 4px; cursor: pointer; transition: outline-color .3s ease, box-shadow .22s var(--s-ease); }
+.lib-tile[aria-pressed=true] { outline-color: var(--s-accent); }
+.lib-tile:active { box-shadow: var(--s-knob), inset 5px 5px 12px rgb(0 0 0 / .5); }
+.lib-tile:focus-visible { border-radius: 18px; outline: var(--s-focus); outline-offset: 7px; }
+/* The box covers show the title, so the words are for screen readers */
+.lib-tile span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.appdetail { display: flex; flex-direction: column; }
+.appdetail h2 { margin: 6px 0 0; font-size: 27px; font-weight: 700; letter-spacing: -.035em; line-height: 1.15; text-wrap: balance; }
+.appdetail p { margin: 12px 0 0; font-size: 16px; line-height: 1.55; text-wrap: pretty; color: var(--s-ink-2); }
+.dl { margin-top: auto; padding-top: 24px; }
+.dl .row-d { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--s-label); }
+.dl .row-d span:first-child { font-weight: 600; color: var(--s-ink); }
+.dl .track { height: 14px; margin: 10px 0 20px; padding: 4px; border-radius: 14px; box-shadow: var(--s-in-1); }
+.dl .fill { width: 0; height: 100%; border-radius: 6px; background: var(--s-accent); transition: width .09s linear; }
+.dl button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--s-bg); box-shadow: var(--s-up-2), var(--s-edge); font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--s-ink); cursor: pointer; transition: box-shadow .22s var(--s-ease); }
+.dl button.ready { background: var(--s-act); color: var(--s-act-ink); box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
+.dl button:active { box-shadow: var(--s-in-2); }
+.dl button.ready:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
+.dl button:focus-visible { border-radius: 999px; }
+
+/* Section menu on the left, the chapters on the right. The menu takes the heading column, so here headings sit on top */
+.l-layout { display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 64px; }
+.l-main { min-width: 0; }
+.l-side.s-seg { position: sticky; top: calc(var(--bar-h, 0px) + 32px); align-self: start; flex-direction: column; align-items: stretch; margin-top: var(--part); padding: 7px; border-radius: 30px; transition: top .28s ease; }
+.l-side > a { justify-content: flex-start; min-height: 46px; padding: 0 18px; border-radius: 23px; font-weight: 500; }
+.l-side > a:focus-visible { border-radius: 23px; }
+.l-side .s-pill { top: 0; bottom: auto; border-radius: 23px; transition: transform .42s var(--s-ease), width .42s var(--s-ease), height .42s var(--s-ease), opacity .25s ease; }
+.l-main .chapter:not(.wide) { display: block; }
+.l-main .chapter:not(.wide) > .chapter-head { position: static; margin-bottom: 28px; }
+.l-main .band { width: 100%; }
+.l-main .band .wrap { padding-left: 0; }
+.l-main .concept > .label, .l-main .concept > h3 { float: none; width: auto; }
+.l-main .concept > .col, .l-main .sources, .l-main .share { margin-left: 0; }
+
+/* Who it's for: four short facts */
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pane { padding: 26px 30px 30px; border-radius: 30px; box-shadow: var(--s-in-2); }
+.pane h3 { margin: 4px 0 8px; font-size: 20px; }
+.pane p { font-size: 16.5px; line-height: 1.55; }
+
+/* What each store keeps */
+.fee { margin-top: 38px; padding: 40px 44px 42px; border-radius: var(--s-r-xl); background: var(--s-bg); box-shadow: var(--s-up-3); }
+.fee .ctl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+.fee label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px; font-size: 16px; color: var(--s-label); }
+.fee label b { font-size: 21px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--s-ink); }
+/* Slider: a pressed track, an orange line as far as the raised knob. Chrome and Safari read the -webkit- rules, Firefox the -moz- ones;
+   they cannot share one rule. --at (0 to 1) comes from launcher.js */
+.fee input[type=range] { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .5) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: none; cursor: pointer; }
+.fee input[type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.fee input[type=range]::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
+.fee input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.fee input[type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.fee input[type=range]:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.fee input[type=range]:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
+.fee input[type=range]:focus-visible { outline-offset: 0; border-radius: 24px; }
+
+.fee .rows { display: grid; gap: 24px; margin-top: 26px; padding-top: 34px; background: var(--s-groove) top / 100% 2px no-repeat; }
+.fee .r { display: grid; grid-template-columns: 250px minmax(0, 1fr) 92px; gap: 8px 28px; align-items: center; }
+.fee .r .n { font-weight: 600; line-height: 1.4; color: var(--s-ink); }
+.fee .r .n small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--s-label); }
+.fee .r .t { height: 24px; padding: 6px; border-radius: 24px; box-shadow: var(--s-in-1); }
+.fee .r .t i { display: block; height: 100%; border-radius: 12px; background: var(--s-off); transition: width .2s ease; }
+.fee .r.own .t i { background: var(--s-accent); }
+.fee .r b { font-size: 19px; font-weight: 700; letter-spacing: -.03em; text-align: right; font-variant-numeric: tabular-nums; }
+.fee .sum { margin-top: 34px; font-size: 18px; }
+.fee .sum b { font-size: 26px; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--s-accent-ink); }
+
+/* Changelog: a day something broke has a red dot */
+.log li.bad::before { background: radial-gradient(circle, var(--s-bad) 0 5px, transparent 5.8px), var(--s-face); }
+.log li.bad .when { color: var(--s-bad); }
+
+@media (max-width: 1240px) {
+  .desk { padding: 150px 36px 36px; }
+  .appbody { grid-template-columns: minmax(0, 1fr) 306px; gap: 26px 32px; }
+  .appside { grid-column: 1 / -1; flex-direction: row; justify-self: start; border-radius: 28px; }
+}
+@media (max-width: 1100px) {
+  .l-layout { grid-template-columns: 206px minmax(0, 1fr); gap: 40px; }
+  .fee { padding: 32px 32px 34px; }
+  .fee .r { grid-template-columns: minmax(0, 1fr) 92px; }
+  .fee .r .t { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 1000px) {
+  /* The section menu becomes one row that stays under the bar; the extra shadow is a clean strip of surface around it */
+  .l-layout { display: block; }
+  .l-side.s-seg { z-index: 5; top: calc(var(--bar-h, 0px) + 12px); display: flex; flex-direction: row; margin-top: 86px; padding: 5px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; box-shadow: var(--s-in-1), 0 0 0 12px var(--s-bg), 0 -22px 0 12px var(--s-bg); }
+  .l-side::-webkit-scrollbar { display: none; }
+  .l-side > a { flex: 1 0 auto; justify-content: center; min-height: 44px; padding: 0 16px; }
+  .l-main > [id] { scroll-margin-top: 20px; }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+  .l-side > a { padding: 0 12px; }
+  .appbody { grid-template-columns: minmax(0, 1fr) 270px; }
+  .dl .row-d { display: grid; gap: 2px; }   /* too narrow for "Downloading 100%" beside the name: always two lines, so nothing jumps */
+}
+@media (max-width: 700px) {
+  .l-hero .display { font-size: clamp(36px, 11.6vw, 52px); }
+  /* No room for a desktop: the artwork is a window and the app comes out from under it */
+  .desk { margin-top: 26px; padding: 0; border-radius: 0; background-size: 0 0; box-shadow: none; }
+  .desk::before { content: ""; display: block; height: 250px; border-radius: var(--s-r-xl); background: inherit; background-size: auto 340px; background-position: 64% 0; box-shadow: inset 6px 6px 14px var(--s-window-lo); }
+  .appwin { position: relative; margin-top: -76px; padding: 0 20px 24px; border-radius: var(--s-r-xl); box-shadow: 0 -8px 22px rgb(0 0 0 / .3), 8px 10px 20px var(--s-lo); }
+  .l-side.s-seg { margin-top: 70px; }
+  .appbar { min-height: 62px; gap: 10px; }
+  .appbar .wc { letter-spacing: .2em; margin-right: -.2em; }
+  .appbody { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .appside { justify-self: stretch; overflow-x: auto; scrollbar-width: none; border-radius: 999px; padding: 5px; }
+  .appside::-webkit-scrollbar { display: none; }
+  .appside span { flex: none; padding: 8px 15px; }
+  .applib { gap: 18px; }
+  .lib-tile, .lib-tile:focus-visible { border-radius: 14px; }
+  .appdetail h2 { font-size: 24px; }
+  .appdetail p { min-height: 6.2em; }   /* four lines, so the page does not move when the next game is shown */
+  .dl { padding-top: 16px; }
+  .panels, .fee .ctl { grid-template-columns: minmax(0, 1fr); }
+  .panels { gap: 22px; }
+  .pane { padding: 22px 24px 25px; border-radius: 26px; }
+  .fee { padding: 26px 22px 28px; }
+  .fee .rows { margin-top: 22px; padding-top: 28px; }
+}
+@media (max-width: 380px) {
+  .appbar { font-size: 14px; letter-spacing: -.02em; white-space: nowrap; }
+  .dl .row-d { display: grid; gap: 2px; }
+}

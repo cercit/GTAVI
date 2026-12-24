@@ -55,6 +55,7 @@
     const o = id => document.getElementById(id);
     function update() {
       const months = +m.value, paid = Math.max(months - (free && free.checked ? 1 : 0), 0);
+      m.style.setProperty("--at", (months - m.min) / (m.max - m.min));   // how far the orange line reaches
       const gta = months * MONTHLY_GTA, plus = PRICE_CENTS * paid, c = cheapest(gta);
       o("c-months-v").textContent = months + (months === 1 ? " month" : " months");
       o("c-gta").textContent = "GTA$" + fmt(gta);
@@ -77,11 +78,11 @@
     const reset = () => { acts.hidden = false; stayMsg.hidden = true; leaveMsg.hidden = true; closeRow.hidden = true; };
     const shut = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); open.focus(); };
     const result = which => { acts.hidden = true; (which === "stay" ? stayMsg : leaveMsg).hidden = false; closeRow.hidden = false; closeRow.querySelector("button").focus(); };
-    open.addEventListener("click", () => { reset(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+    open.addEventListener("click", () => { reset(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); dlg.scrollTop = 0; });   // on a phone, start at the heading and not at the button
     dlg.querySelector(".stay").addEventListener("click", () => result("stay"));
     dlg.querySelector(".leave").addEventListener("click", () => result("leave"));
     closeRow.querySelector("button").addEventListener("click", shut);
-    dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });   // click on the dark backdrop
+    dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });   // click beside the card
   }
 
   /* ---------- 4. Reveal ---------- */

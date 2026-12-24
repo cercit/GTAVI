@@ -47,7 +47,7 @@
   function rowHTML(d) {
     const n = pad(d.n);
     return d.live
-      ? `<li><a class="item live" href="${esc(d.href)}" data-n="${d.n}"><span class="thumb" style="background-image:url('assets/t-d${n}.jpg')"></span><span class="n">${n}</span><span class="tt"><span class="t">${esc(d.title)}</span><span class="h">${esc(d.hook)}</span><span class="tags"></span></span><span class="s">Play ›</span></a></li>`
+      ? `<li><a class="item live" href="${esc(d.href)}" data-n="${d.n}"><span class="thumb" style="background-image:url('assets/t-d${n}.jpg')"></span><span class="n">${n}</span><span class="tt"><span class="t">${esc(d.title)}</span><span class="h">${esc(d.hook)}</span><span class="tags"></span></span><span class="s">Play</span></a></li>`
       : `<li><button type="button" class="item locked" data-n="${d.n}"><span class="n">${n}</span><span class="tt"><span class="t">${esc(d.title)}</span><span class="h">${esc(d.hook)}</span></span><span class="s">Locked · ${esc(d.date)}</span></button></li>`;
   }
 
@@ -73,15 +73,13 @@
         <p class="stage-meta">Product ${n} / 09 ${m && m.category ? `<span class="pill">${esc(m.category)}</span>` : ""}<span class="pill line">Live</span></p>
         <h3>${esc(d.title)}</h3>
         <p class="hook">${esc(d.hook)}</p>${facts}
-        <p class="go"><a class="btn primary" href="${esc(d.href)}">Open the breakdown ›</a></p>
+        <p class="go"><a class="btn primary" href="${esc(d.href)}">Open the breakdown</a></p>
       </div>`;
   }
 
   function paintStage(d) {
-    const st = $("#stage"), th = (d.live && d.meta && d.meta.theme) || {};
-    st.className = "stage" + (d.live ? "" : " sealed") + (th.plain ? " plain" : "");
-    [["--s-bg", th.bg], ["--s-ink", th.ink], ["--s-soft", th.soft], ["--s-muted", th.muted], ["--s-accent", th.accent], ["--s-on", th.on], ["--s-line", th.line]]
-      .forEach(([k, v]) => { if (v) st.style.setProperty(k, v); else st.style.removeProperty(k); });
+    const st = $("#stage"); // every product stands on the same surface; the "theme" colours in day-meta are from the old design and are not used
+    st.className = "stage" + (d.live ? "" : " sealed");
     st.innerHTML = stageHTML(d);
     if (d.live) {
       const img = new Image(); img.alt = "";
@@ -127,7 +125,7 @@
     });
     setActive(active);
     const newest = liveDays().pop(), cta = $("#cta-latest");
-    if (newest && cta) { cta.href = newest.href; cta.textContent = `Read the latest: ${newest.title} ›`; }
+    if (newest && cta) { cta.href = newest.href; cta.textContent = `Read the latest: ${newest.title}`; }
   }
 
   /* ---------- Read each live page's own data ---------- */
@@ -152,9 +150,10 @@
     { id: "platform", name: "The platform", note: "How Rockstar reaches and keeps players" },
     { id: "tech", name: "The technology", note: "What everything is built on" },
   ];
+  // The second value is a colour variable from hub.css, which has one set for light and one for dark.
   const TYPES = {
-    revenue: ["Revenue", "#ffd166"], distribution: ["Distribution", "#ff7a45"], audience: ["Shared audience", "#ff5fa2"],
-    platform: ["Data and platform", "#b890ff"], tech: ["Technology", "#5fd0ff"], strategy: ["Strategy", "#e9e3d9"],
+    revenue: ["Revenue", "var(--c-revenue)"], distribution: ["Distribution", "var(--c-distribution)"], audience: ["Shared audience", "var(--c-audience)"],
+    platform: ["Data and platform", "var(--c-platform)"], tech: ["Technology", "var(--c-tech)"], strategy: ["Strategy", "var(--c-strategy)"],
   };
   const BASIS = { fact: "Checked fact", view: "My read", open: "Open question" };
   let links = [], sel = null;
@@ -236,7 +235,7 @@
           d = `M${x1} ${P.b} C${x1} ${P.b + h1 * 0.6} ${lx} ${my - h1 * 0.5} ${lx} ${my} C${lx} ${my + h2 * 0.5} ${x2} ${Q.t - h2 * 0.6} ${x2} ${Q.t}`;
         } else d = `M${x1} ${P.b} C${x1} ${P.b + dy * 0.55} ${x2} ${Q.t - dy * 0.55} ${x2} ${Q.t}`;
       }
-      out += `<path class="w ${l.basis}${k ? " dup" : ""}" data-i="${i}" stroke="${TYPES[l.type][1]}" d="${d}"/><path class="hit" data-i="${i}" d="${d}"><title>${esc(byN(l.a).title)} and ${esc(byN(l.b).title)}: ${TYPES[l.type][0]}</title></path>`;
+      out += `<path class="w ${l.basis}${k ? " dup" : ""}" data-i="${i}" style="stroke:${TYPES[l.type][1]}" d="${d}"/><path class="hit" data-i="${i}" d="${d}"><title>${esc(byN(l.a).title)} and ${esc(byN(l.b).title)}: ${TYPES[l.type][0]}</title></path>`;
     }));
     svg.innerHTML = out;
     ecoApply();
@@ -248,7 +247,7 @@
       <p class="who">${other ? "With " + esc(other.title) : esc(byN(l.a).title) + " and " + esc(byN(l.b).title)}</p>
       <div class="tags"><span class="tag" style="--c:${TYPES[l.type][1]}">${TYPES[l.type][0]}</span><span class="tag ${l.basis}">${BASIS[l.basis]}</span></div>
       <p>${esc(l.text)}</p>
-      <a href="${esc(src.href)}">From ${pad(src.n)}: ${esc(src.title)} ›</a>
+      <a href="${esc(src.href)}">From ${pad(src.n)}: ${esc(src.title)}</a>
     </div>`;
   }
 
@@ -285,12 +284,12 @@
     list.innerHTML = days.map(d => {
       const n = pad(d.n), c = d.live && d.meta && d.meta.concept;
       if (!d.live) return `<li class="play locked"><span class="n">${n}</span><p><i class="lock"></i>Unlocks ${esc(d.date)}</p></li>`;
-      if (!c) return `<li class="play locked"><span class="n">${n}</span><p><a href="${esc(d.href)}">Open ${esc(d.title)} for its PM concept ›</a></p></li>`;
+      if (!c) return `<li class="play locked"><span class="n">${n}</span><p><a href="${esc(d.href)}">Open ${esc(d.title)} for its PM concept</a></p></li>`;
       got++;
       return `<li class="play"><button type="button" aria-expanded="false" aria-controls="play-${d.n}"><span class="n">${n}</span><span class="q">${esc(c.question)}</span><span class="c">${esc(c.name)}</span><span class="x" aria-hidden="true"></span></button>
         <div class="body" id="play-${d.n}"><div>
-          <div class="cols"><div><h4>The concept</h4><p><b>${esc(c.name)}.</b> ${esc(c.what)}</p></div><div><h4>The short answer</h4><p>${esc(c.answer)}</p></div></div>
-          <a class="more" href="${esc(d.href)}#concept">Read it in ${n}: ${esc(d.title)} ›</a>
+          <div class="cols"><div><h3>The concept</h3><p><b>${esc(c.name)}.</b> ${esc(c.what)}</p></div><div><h3>The short answer</h3><p>${esc(c.answer)}</p></div></div>
+          <a class="more" href="${esc(d.href)}#concept">Read it in ${n}: ${esc(d.title)}</a>
         </div></div></li>`;
     }).join("");
     $("#concepts-count").textContent = got + " of 9 open";
@@ -310,7 +309,7 @@
       q.textContent = d.meta.pull;
       from.innerHTML = `From <a href="${esc(d.href)}">${pad(d.n)} · ${esc(d.title)}</a>`;
       $$("button", dots).forEach((b, k2) => b.setAttribute("aria-pressed", k2 === i));
-      if (!reduce) { q.style.animation = "none"; void q.offsetWidth; q.style.animation = "rise .6s cubic-bezier(.2,.7,.2,1) both"; }
+      if (!reduce) { q.style.animation = "none"; void q.offsetWidth; q.style.animation = "rise .5s cubic-bezier(.3,.7,.2,1) both"; }
     };
     dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { clearInterval(timer); go(+b.dataset.k); } });
     fig.hidden = false; go(i);
@@ -318,21 +317,6 @@
   }
 
   /* ---------- Page furniture ---------- */
-  function navSpy() {
-    const map = {}; $$(".links a").forEach(a => { map[a.getAttribute("href").slice(1)] = a; });
-    const io = new IntersectionObserver(es => es.forEach(e => { const a = map[e.target.id]; if (a) a.classList.toggle("here", e.isIntersecting); }), { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(map).forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
-  }
-
-  function sheet() {
-    const btn = $(".menu-btn"), sh = $("#sheet"); if (!btn || !sh) return;
-    const set = open => { sh.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Close" : "Menu"; document.body.style.overflow = open ? "hidden" : ""; };
-    btn.addEventListener("click", () => set(sh.hidden));
-    sh.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
-    addEventListener("keydown", e => { if (e.key === "Escape" && !sh.hidden) { set(false); btn.focus(); } });
-    wide.addEventListener("change", () => set(false));
-  }
-
   // Blocks below the fold fade up once. Anything already on screen is left alone,
   // so nothing is hidden if this script never runs.
   function reveal() {
@@ -341,7 +325,7 @@
     $$("[data-reveal]").forEach(el => { if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add("reveal"); io.observe(el); } });
   }
 
-  countdown(); rail(); picker(); navSpy(); sheet(); reveal();
+  countdown(); rail(); picker(); reveal();
   // Read the nine pages once the opening has painted, so the fetches do not compete with it.
   const later = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 200);
   later(() => Promise.all(liveDays().map(loadMeta)).then(() => { enrichPicker(); eco(); concepts(); pull(); }));

@@ -23,6 +23,7 @@
       const plan = PLANS.find(p => slots <= p.max), s = +sales.value;
       const fee = s * FEE, platform = plan.cost + fee, keep = s - fee - plan.cost;
       o("s-sales-v").textContent = usd(s);
+      sales.style.setProperty("--at", (s - sales.min) / (sales.max - sales.min));   // the orange line up to the knob
       o("s-tier").textContent = plan.name;
       o("s-plan").textContent = usd(plan.cost);
       o("s-fee").textContent = usd(fee);

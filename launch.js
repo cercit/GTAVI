@@ -34,7 +34,7 @@
       nodes.forEach(b => { const on = b.dataset.n === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       rows.forEach(r => r.classList.toggle("on", r.dataset.n === cur));
       const row = rows.find(r => r.dataset.n === cur);
-      if (row && matchMedia("(max-width: 900px)").matches) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (row) row.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });   // only moves when the row is out of view
     }
     nodes.forEach(b => { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => pick(b.dataset.n)); });
   }

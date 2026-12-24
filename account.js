@@ -58,20 +58,45 @@
       const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); layout();
     }
+    // colours come from the page (soft.css), so the map follows light and dark
+    const col = {}; let fadeUntil = 0;
+    function colours() {
+      const c = getComputedStyle(document.documentElement);
+      for (const k of ["bg", "face", "lo", "hi", "ink", "ink-2", "label", "accent", "off"]) col[k] = c.getPropertyValue("--s-" + k).trim();
+    }
+    colours();
+    new MutationObserver(() => { colours(); fadeUntil = performance.now() + 800; }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     function hubPos(k) {
       const a = -Math.PI / 2 + k / games.length * Math.PI * 2, R = Math.min(W, H) * 0.34;
-      return { x: W / 2 + Math.cos(a) * R, y: H / 2 + Math.sin(a) * R };
+      return { x: W / 2 + Math.cos(a) * Math.max(R, Math.min(W * 0.36, 400)), y: H / 2 + Math.sin(a) * H * 0.34 };
     }
+    // a raised disc: light from the top left, shade at the bottom right
+    function disc(x, y, r, fill, d) {
+      ctx.fillStyle = fill;
+      for (const [c, s] of [[col.lo, 1], [col.hi, -1]]) {
+        ctx.shadowColor = c; ctx.shadowBlur = d * 2.2 * dpr; ctx.shadowOffsetX = ctx.shadowOffsetY = d * s * dpr;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      }
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = ctx.shadowOffsetX = ctx.shadowOffsetY = 0;
+    }
+    function dot(x, y, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
     function layout() {
-      nodes.forEach(n => { const h = hubPos(n.g); n.hx = h.x; n.hy = h.y; });
+      nodes.forEach(place);
+    }
+    // players stand round their game, but not where its name is written, and never past the edge
+    function place(n) {
+      const h = hubPos(n.g), reach = Math.min(W, H) * 0.17;
+      n.hx = h.x; n.hy = h.y; n.d = 30 + n.r * reach;
+      n.a = (h.y > H / 2 ? 1 : -1) * Math.PI / 2 + 1.1 + n.q * (Math.PI * 2 - 2.2);
+      n.sx = Math.min(1, (Math.min(h.x, W - h.x) - 14) / (30 + reach));
+      if (Math.abs(Math.cos(n.a) * n.d * n.sx) < 64 && Math.sin(n.a) * n.d * (h.y > H / 2 ? 1 : -1) > 8) n.a = -n.a;
     }
     function rand(seed) { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
     function addGame(g) {
       if (g.on) return; g.on = true;
-      const h = hubPos(g.k);
       for (let j = 0; j < g.n; j++) {
-        const a = rand(g.k * 100 + j) * Math.PI * 2, d = 18 + rand(g.k * 77 + j) * Math.min(W, H) * 0.12;
-        nodes.push({ g: g.k, hx: h.x, hy: h.y, a, d, born: performance.now() + j * 25 });
+        const n = { g: g.k, q: (j * 0.618 + g.k * 0.37) % 1, r: rand(g.k * 77 + j), born: performance.now() + j * 25 };
+        place(n); nodes.push(n);
       }
       btns[g.k].setAttribute("aria-pressed", "true");
       if (noteEl) noteEl.textContent = g.year + " · " + g.note;
@@ -86,21 +111,23 @@
       nodes = []; games.forEach(g => g.on = false); btns.forEach(b => b.setAttribute("aria-pressed", "false"));
       if (countEl) countEl.textContent = "0 games"; if (noteEl) noteEl.textContent = noteEl.dataset.start;
     });
+    let ring = 0; // how much of the ring round the account is filled: one sixth for each game
     function draw(now) {
       const t = (now - t0) / 1000;
+      if (now < fadeUntil) colours();
       ctx.clearRect(0, 0, W, H);
       const cx = W / 2, cy = H / 2;
-      // links: player to account (faint), game hub to account
-      ctx.lineWidth = 1;
+      // links: player to account (faint)
+      ctx.lineWidth = 1; ctx.strokeStyle = col["ink-2"];
       for (const n of nodes) {
         const p = Math.min(1, Math.max(0, (now - n.born) / 500)); if (p <= 0) continue;
         const wob = reduce ? 0 : Math.sin(t * 0.8 + n.a * 3) * 3;
-        n.x = n.hx + Math.cos(n.a) * (n.d + wob); n.y = n.hy + Math.sin(n.a) * (n.d + wob);
-        ctx.strokeStyle = `rgba(17,19,24,${0.07 * p})`;
+        n.x = n.hx + Math.cos(n.a) * (n.d + wob) * n.sx; n.y = n.hy + Math.sin(n.a) * (n.d + wob);
+        ctx.globalAlpha = 0.14 * p;
         ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(cx, cy); ctx.stroke();
       }
       // cross-game friendships: each player links to one player of an earlier game
-      ctx.strokeStyle = "rgba(252,175,23,.35)";
+      ctx.strokeStyle = col.accent; ctx.globalAlpha = 0.42;
       for (let i = 0; i < nodes.length; i += 3) {
         const a = nodes[i], b = nodes[(i * 7 + 11) % nodes.length];
         if (!a.x || !b.x || a.g === b.g) continue;
@@ -108,21 +135,29 @@
       }
       for (const n of nodes) {
         const p = Math.min(1, Math.max(0, (now - n.born) / 500)); if (p <= 0 || !n.x) continue;
-        ctx.fillStyle = `rgba(17,19,24,${0.75 * p})`; ctx.beginPath(); ctx.arc(n.x, n.y, 2.6 * p, 0, 7); ctx.fill();
+        ctx.globalAlpha = 0.85 * p; dot(n.x, n.y, 3 * p, col["ink-2"]);
       }
+      ctx.globalAlpha = 1;
+      // the games: raised knobs, an orange dot once added
+      ctx.textAlign = "center"; ctx.font = "600 15px 'DM Sans', Arial, sans-serif"; ctx.lineJoin = "round";
       for (const g of games) {
         const h = hubPos(g.k);
-        ctx.fillStyle = g.on ? "#111318" : "#ffffff"; ctx.strokeStyle = g.on ? "#111318" : "rgba(17,19,24,.25)";
-        ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = g.on ? "#111318" : "rgba(17,19,24,.55)";
-        ctx.font = "600 12px Inter, system-ui, sans-serif"; ctx.textAlign = "center";
-        ctx.fillText(g.name, h.x, h.y + (h.y > cy ? 28 : -18));
+        disc(h.x, h.y, 13, col.face, 3);
+        dot(h.x, h.y, g.on ? 5 : 3.5, g.on ? col.accent : col.off);
+        const half = ctx.measureText(g.name).width / 2 + 12, x = Math.min(W - half, Math.max(half, h.x)), y = h.y + (h.y > cy ? 34 : -23);
+        ctx.strokeStyle = col.bg; ctx.lineWidth = 6; ctx.strokeText(g.name, x, y);
+        ctx.fillStyle = g.on ? col.ink : col.label; ctx.fillText(g.name, x, y);
       }
-      // the account
-      const pulse = reduce ? 0 : (Math.sin(t * 2) + 1) * 4;
-      ctx.fillStyle = "rgba(252,175,23,.25)"; ctx.beginPath(); ctx.arc(cx, cy, 30 + pulse, 0, 7); ctx.fill();
-      ctx.fillStyle = "#fcaf17"; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.fill();
-      ctx.fillStyle = "#111318"; ctx.font = "800 15px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      // the account: a raised disc in a ring that fills as games are added
+      const pulse = reduce ? 0 : (Math.sin(t * 2) + 1) * 1.5, part = games.filter(g => g.on).length / games.length;
+      ring += reduce ? part - ring : (part - ring) * 0.08;
+      dot(cx, cy, 48, col.bg);
+      disc(cx, cy, 34, col.bg, 5);
+      if (ring > 0.004) {
+        ctx.strokeStyle = col.accent; ctx.lineWidth = 4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(cx, cy, 43 + pulse, -Math.PI / 2, -Math.PI / 2 + ring * Math.PI * 2); ctx.stroke(); ctx.lineCap = "butt";
+      }
+      ctx.fillStyle = col.ink; ctx.font = "700 20px 'DM Sans', Arial, sans-serif"; ctx.textBaseline = "middle";
       ctx.fillText("ID", cx, cy + 1); ctx.textBaseline = "alphabetic";
       requestAnimationFrame(draw);
     }

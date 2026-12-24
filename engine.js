@@ -1,7 +1,7 @@
 // Day 3 (RAGE engine) effects.
 // 1. Hero: the city starts as a wireframe; a light (your cursor, or an automatic sweep) "renders" it lit.
 // 2. Frame demo: step through simplified render passes on an in-engine screenshot.
-// 3. Page light: a soft glow follows the cursor; headings catch a light sweep when they scroll in.
+// 3. Headings go from grey to full ink when they scroll in, as if the light reached them.
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = matchMedia("(hover: none)").matches;
@@ -57,11 +57,13 @@
       const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
       cv.width = lit.width = Math.round(W * dpr); cv.height = lit.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduce && t0) requestAnimationFrame(frame); // no loop runs then, and a new size empties the canvas
     }
+    let lastMove = -1e9, t0 = 0, frames = 0, fpsT = 0;
     size(); addEventListener("resize", size);
 
     const L = { x: W * 0.7, y: H * 0.4, tx: W * 0.7, ty: H * 0.4 };
-    let lastMove = -1e9, t0 = performance.now(), frames = 0, fpsT = t0;
+    t0 = fpsT = performance.now();
     cv.parentElement.addEventListener("pointermove", e => {
       const r = cv.getBoundingClientRect(); L.tx = e.clientX - r.left; L.ty = e.clientY - r.top; lastMove = performance.now();
     });
@@ -165,14 +167,11 @@
     setInterval(() => { if (auto && cv.dataset.visible && !reduce) { i = (i + 1) % order.length; show(order[i]); } }, 2200);
   }
 
-  /* ---------- 3. Page light + heading sweeps ---------- */
-  function pageLight() {
-    if (!touch && !reduce) addEventListener("pointermove", e => {
-      document.body.style.setProperty("--mx", e.clientX + "px"); document.body.style.setProperty("--my", e.clientY + "px");
-    }, { passive: true });
+  /* ---------- 3. Headings ---------- */
+  function headings() {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lit"); io.unobserve(e.target); } }), { threshold: 0.6 });
     document.querySelectorAll(".sweep").forEach(el => io.observe(el));
   }
 
-  document.addEventListener("DOMContentLoaded", () => { pageLight(); hero().catch(() => {}); passes().catch(() => {}); });
+  document.addEventListener("DOMContentLoaded", () => { headings(); hero().catch(() => {}); passes().catch(() => {}); });
 })();

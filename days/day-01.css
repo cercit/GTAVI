@@ -1,0 +1,25 @@
+/* Day 1, GTA V: the BCG matrix. A pressed field with four places; the cash cow is the one that stands up. */
+.bcg { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; max-width: 720px; margin: 30px 0 0; }
+.bcg .axis-y { writing-mode: vertical-rl; transform: rotate(180deg); }
+.bcg .axis-x { grid-column: 2; }
+.bcg .axis-y, .bcg .axis-x { display: flex; justify-content: space-between; padding-inline: 18px; font-size: 14px; line-height: 24px; color: var(--s-label); }
+.bcg .axis-y { padding: 18px 0; }
+.bcg .axis-y b, .bcg .axis-x b { font-weight: 600; color: var(--s-ink-2); }
+.bcg .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 34px; box-shadow: var(--s-in-2); }
+.bcg .q { display: flex; flex-direction: column; min-height: 176px; padding: 20px 22px; border-radius: 22px; }
+.bcg .q h4 { font-size: 21px; }
+.bcg .q p { margin: 6px 0 auto; font-size: 16px; line-height: 1.45; }
+.bcg .q .who { margin-top: 16px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.bcg .q.cow { background: var(--s-face); box-shadow: var(--s-up-2); }
+.bcg .q.cow .who { color: var(--s-accent-ink); }
+.bcg .q.cow .who::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; vertical-align: 2px; background: var(--s-accent); }
+@media (max-width: 700px) {
+  .bcg { grid-template-columns: 20px minmax(0, 1fr); gap: 8px 6px; margin-inline: -12px; }
+  .bcg .axis-y { line-height: 20px; }
+  .bcg .grid { gap: 6px; padding: 8px; border-radius: 26px; }
+  .bcg .q { min-height: 190px; padding: 14px 13px; border-radius: 19px; }
+  .bcg .q h4 { font-size: 18px; }
+  .bcg .q p, .bcg .q .who { font-size: 15px; }
+}
+/* The tall phone picture has the towers low down */
+@media (max-width: 720px) { .hero { background-position: 50% 62%; } }

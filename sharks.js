@@ -25,7 +25,7 @@
         <span class="sc-in">
           <span class="sc-face sc-front">
             <span class="sc-top">Shark Cash Card</span>
-            <svg class="sc-fin" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 66 C 40 62, 62 40, 74 4 C 80 26, 92 48, 116 66 Z"/></svg>
+            <svg class="sc-fin" viewBox="0 0 120 70" aria-hidden="true"><path d="M2 70 C 26 60, 44 14, 98 3 C 86 22, 88 50, 112 70 Z"/></svg>
             <span class="sc-name">${c.name.replace(" Shark", "")}</span>
             <span class="sc-gta">GTA$${short(c.gta)}</span>
           </span>
@@ -71,6 +71,7 @@
     const out = { tv: document.getElementById("g-target-v"), rv: document.getElementById("g-rate-v"), hours: document.getElementById("g-hours"),
       usd: document.getElementById("g-usd"), mix: document.getElementById("g-mix"), per: document.getElementById("g-per") };
     function update() {
+      [t, r].forEach(i => i.style.setProperty("--at", (i.value - i.min) / (i.max - i.min)));   // how far the orange line reaches
       const target = +t.value * 1e6 / 10, rate = +r.value * 1000;
       out.tv.textContent = "GTA$" + fmt(target); out.rv.textContent = "GTA$" + fmt(rate) + " an hour";
       const h = target / rate; out.hours.textContent = h < 10 ? h.toFixed(1) : Math.round(h);
