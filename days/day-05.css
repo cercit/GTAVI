@@ -5,7 +5,7 @@
 .l-hero::after { display: none; }
 .desk { grid-area: 2 / 1; min-width: 0; margin-top: 38px; padding: 168px 60px 60px; border-radius: var(--s-r-xl); background: 50% 0 / cover no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
 
-.appwin { padding: 0 30px 32px; border-radius: 32px; background: var(--s-tile, var(--s-bg)); box-shadow: 0 18px 44px rgb(0 0 0 / .42); }
+.appwin { padding: 0 30px 32px; border-radius: 32px; background: var(--s-bg); box-shadow: 0 18px 44px rgb(0 0 0 / .42); }
 .appbar { display: flex; align-items: center; gap: 12px; min-height: 66px; font-size: 15px; font-weight: 600; color: var(--s-ink-2); }
 .appbar img { width: 26px; height: 26px; border-radius: 8px; }
 .appbar .wc { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 400; letter-spacing: .5em; margin-right: -.5em; color: var(--s-label); }
@@ -34,7 +34,7 @@
 .dl .track { height: 14px; margin: 10px 0 20px; padding: 4px; border-radius: 14px; box-shadow: var(--s-in-1); }
 .dl .fill { width: 0; height: 100%; border-radius: 6px; background: var(--s-accent); transition: width .09s linear; }
 .dl button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--s-bg); box-shadow: var(--s-up-2), var(--s-edge); font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--s-ink); cursor: pointer; transition: box-shadow .22s var(--s-ease); }
-.dl button.ready { background: var(--s-act); color: var(--s-act-ink); box-shadow: var(--s-cast-2, var(--s-up-2)), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
+.dl button.ready { background: var(--s-act); color: var(--s-act-ink); box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .38), inset -2px -2px 5px rgb(0 0 0 / .16); }
 .dl button:active { box-shadow: var(--s-in-2); }
 .dl button.ready:active { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .25); }
 .dl button:focus-visible { border-radius: 999px; }
@@ -69,8 +69,8 @@
 .fee input[type=range] { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .5) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 4px 0 0; background: none; cursor: pointer; }
 .fee input[type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
 .fee input[type=range]::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
-.fee input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
-.fee input[type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
+.fee input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.fee input[type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
 .fee input[type=range]:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .fee input[type=range]:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .fee input[type=range]:focus-visible { outline-offset: 0; border-radius: 24px; }

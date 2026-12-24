@@ -13,7 +13,7 @@
 .f-chips b { font-weight: 700; color: var(--s-ink); }
 .f-hero .art { grid-area: 2 / 1; min-height: 540px; margin-top: 36px; border-radius: var(--s-r-xl); background: 50% 42% / cover no-repeat; box-shadow: -1px -1px 2px var(--s-lo), 2px 2px 4px var(--s-hi), inset 6px 6px 14px var(--s-window-lo), inset -4px -4px 10px var(--s-window-hi); }
 
-.browser { grid-area: 2 / 1; place-self: center start; z-index: 1; width: min(520px, calc(100% - 88px)); min-width: 0; margin: 36px 44px 0; padding: 0 24px; border-radius: 32px; background: var(--s-tile, var(--s-bg)); box-shadow: 0 18px 44px rgb(0 0 0 / .42); }
+.browser { grid-area: 2 / 1; place-self: center start; z-index: 1; width: min(520px, calc(100% - 88px)); min-width: 0; margin: 36px 44px 0; padding: 0 24px; border-radius: 32px; background: var(--s-bg); box-shadow: 0 18px 44px rgb(0 0 0 / .42); }
 .b-top { display: flex; align-items: center; gap: 7px; min-height: 62px; padding: 0 6px; }
 .b-top .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--s-off); }
 .b-top .dot:first-child { background: var(--s-accent); }
@@ -104,8 +104,8 @@
 .srv input[type=range] { --knob: 32px; --fill: radial-gradient(circle, var(--s-accent) 0 1.9px, transparent 2.3px) 5px 50% / 4px 4px no-repeat, linear-gradient(var(--s-accent) 0 0) 7px 50% / calc((100% - var(--knob)) * var(--at, .1) + 6px) 4px no-repeat; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 6px 0 0; background: none; cursor: pointer; }
 .srv input[type=range]::-webkit-slider-runnable-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
 .srv input[type=range]::-moz-range-track { height: 18px; border-radius: 18px; background: var(--fill); box-shadow: var(--s-in-1); }
-.srv input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
-.srv input[type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); cursor: grab; }
+.srv input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-top: -7px; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
+.srv input[type=range]::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: radial-gradient(circle, var(--s-accent) 0 4.5px, transparent 5.3px), var(--s-face); box-shadow: var(--s-up-1); cursor: grab; }
 .srv input[type=range]:active::-webkit-slider-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .srv input[type=range]:active::-moz-range-thumb { box-shadow: var(--s-knob); cursor: grabbing; }
 .srv input[type=range]:focus-visible { outline-offset: 0; border-radius: 24px; }

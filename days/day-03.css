@@ -5,7 +5,7 @@
 .hero-engine canvas { grid-area: 2 / 1; display: block; width: 100%; height: auto; margin-top: 38px; aspect-ratio: 1240 / 540; border-radius: var(--s-r-xl); background: #06080b; }
 .hero-engine::after { z-index: 1; height: calc(100% - 38px); aspect-ratio: auto; background: none; pointer-events: none; }
 .hero-engine .full { display: block; margin-top: 14px; font-size: 25px; font-weight: 500; line-height: 1.35; letter-spacing: -.025em; color: var(--s-ink-2); }
-.hud { grid-area: 2 / 1; place-self: start end; z-index: 2; min-width: 210px; margin: 62px 24px 0 0; padding: 16px 22px 18px; border-radius: 24px; background: var(--s-tile, var(--s-bg)); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 14px; line-height: 1.75; color: var(--s-label); pointer-events: none; }
+.hud { grid-area: 2 / 1; place-self: start end; z-index: 2; min-width: 210px; margin: 62px 24px 0 0; padding: 16px 22px 18px; border-radius: 24px; background: var(--s-bg); box-shadow: 0 10px 26px rgb(0 0 0 / .3); font-size: 14px; line-height: 1.75; color: var(--s-label); pointer-events: none; }
 .hud b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--s-ink); }
 .hud .tip { color: var(--s-accent-ink); }
 
